@@ -1,7 +1,7 @@
 - iKnow output
   - [[Entities]]
   - [[Attributes]]
-- [[Language Models|LanguageModels]]
+- [[Language Models|Language-Models]]
 - [[Interfaces]]
 - [[Tools]]
 - [[Projects]]
