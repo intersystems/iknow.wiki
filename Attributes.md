@@ -1,0 +1,50 @@
+# Semantic Attributes
+
+iKnow is all about identifying [[Entities]] and their context in natural language text. Entities (with the most common subtypes Concepts and Relations) are indivisible word groups that have a meaning on their own, mostly independent of the sentence they appear in. For example, in the sentence "Patient is being treated for acute pulmonary hypertension", iKnow will label the word groups "**patient**" and "**acute pulmonary hypertension**" as concepts. These concepts are linked together by the relation <u>is being treated for</u>. 
+
+In the sentence "Patient is not being treated for acute pulmonary hypertension", the concept "**acute pulmonary hypertension**" by itself still has the same meaning, but its context is clearly different. It now appears in a part of the sentence that is negated, and a sample application built with iKnow that would flag problems should obviously treat the concept differently in this sentence compared to the first one. We express this type of concept through a *semantic attribute*. Negation is an example type of semantic attribute and detected for all languages supported by iKnow.
+
+Semantic attributes in a sentence often boil down to the use of specific marker terms, such as the word "not" indicating our negation attribute in the example sentence. Marker terms are usually singe words or combinations of words, but don't necessarily make up a full entity. Just identifying them is already somewhat helpful, but the true value of iKnow is in the way how the attributes are expanded left and right to include all the entities that are affected by the attribute. In the sentence "Patient is not being treated for acute pulmonary hypertension or CAD, but reports frequent chest pain", the concepts "**acute pulmonary hypertension**" and "**CAD**" are affected by the negation attribute, but the concept "**frequent chest pain**" is not. This *attribute expansion* is an important property of iKnow and a valuable capability for applications built with it, whether leveraged for just on-screen highlighting or advanced interpretation logic.
+
+This genesis of attributes, starting from word-level markers whose effect is expanded left and right based on linguistic rules, leads to the two levels at which attribute information can be retrieved.
+- First, marker terms are annotated at the word level. As the smallest unit in iKnow is an entity, this information is associated with entity occurrences and can be retrieved for each entity occurrence (or sentence part). For a given entity occurrence, the word-level attribute information is expressed through a bit mask, a string of zeroes and ones with each position in the string representing a word in the entity and a one meaning it is a marker term. For example, the entity "is not being treated for" will have a negation bit mask "01000".
+- When attributes expand to other entities, this information is stored at the path level, because that is the logical, semantic structure of the sentence on which the language-specific expansion rules operate. Path-level negation can be expressed through the position of the first entity in the path that is affected by entity expansion and the span, the number of consecutive entities affected. For example, in the longer sample sentence quoted earlier, the starting position is 1 ("patient" is also affected) and the span is 5 (stretching till "CAD"). 
+
+## Semantic Attributes supported by iKnow
+Semantic Attributes come in different types, that can be thought of as largely orthogonal annotations of sequences of entities in a sentence. In other words, an entity occurrence can be attributed by any number and combination of attributes, or none at all. 
+
+### Negation
+
+Linguistic negation is the most straightforward attribute supported by iKnow. Negation turns an affirmative statement into its opposite, a denial. Attribute markers for negation are mostly universal across domains and included in the language models. The include terms such as "no", "not", "without", "denies", etc.
+
+[TODO: examples]
+
+In rare cases where domain-specific or otherwise new negation markers would need to be recognised by iKnow, you can apply a [[User Dictionary]] to which additional marker terms have been added
+
+### Positive & Negative Sentiment
+
+Sentiment expresses a person's subjective feeling about someone or something which, in terms of iKnow artefacts, translates easily into entities being affected by this positive or negative sentiment. iKnow models sentiment through two independent attribute types: positive sentiment and negative sentiment.
+
+Sentiment marker terms are highly dependent on the kind of texts being analysed. For example, in a customer satisfaction survey context the following terms might be flagged with a sentiment attribute:
+
+- The words "avoid", "terrible", "difficult", "hated" convey a negative sentiment.
+- The words "attractive", "beautiful", "great", "loved" convey a positive sentiment.
+
+Because sentiment terms are typically highly specific to the subject area of the source texts, iKnow language models currently do not include any sentiment marker terms by default. You can flag individual words as marker terms having a positive sentiment or a negative sentiment attribute through a [[User Dictionary]], in the same way as described in the section on Negation. 
+
+For example, if "hated" is specified as having a negative sentiment attribute, and "amazing" is specified as having a positive sentiment attribute, when iKnow applies them to the sentence:
+
+> I hated the rain outside, but the running shoes were amazing.
+
+Negative sentiment would affect "rain" and positive sentiment would affect "running shoes".
+
+Sentiment attributes are supported for the following languages: English, German, Portuguese, Russian, and Ukrainian. Sentiment attributes are not currently supported for Japanese. 
+
+Note that because of its linguistic role, (linguistic) negation may play a role in how an attribute like sentiment should be interpreted. For example, in the sentence "the opera wasn't very good", the negation marker "wasn't" affects the positive sentiment that is triggered by the positive sentiment marker "good". You can either address these overlapping attribute cases in post-processing or include the negated phrases as marker terms themselves (e.g. adding "didn't like" as a negative sentiment marker).
+
+### Measurements, Time & Frequency 
+In many types of documents, rather concrete pieces of structured information are captured in natural language. For example, in the sentence "We need at least £5 billion spending on public transport alternatives.", there is a currency amount that users may want to be able to extract for further interpretation. We call these structured data elements measurements and next to currency amounts they include a variety of quantified expressions such as dimensions, weight expressions, medication dosages and many more. Most concrete measurements consist of a numeric expression (possibly written in full rather than numbers) and some form of unit, which we'll all annotate together as marker terms at the word level. 
+
+Next to annotating the raw number and unit, iKnow will also use attribute expansion rules to identify the other concepts "involved" in the measurement. Thanks to this expansion, the annotated sequence of concepts fully expresses what is being measured, rather than just capturing the measurement alone. For example, in the above example sentence, this expansion will include the concept "public transport alternatives". These expanded attributes are useful in both directions: on the one hand they allow a user to quickly bring up all the *measurable facts* in a document through highlighting or displaying them in a list format. In the other direction, if a user is looking for all mentions of a concept like "tumour" to derive tumour size information from a potentially long report, those can now be limited the fragments where this concept is mentioned in the context of a measurement, skiping many other less relevant occurrences.
+
+Time, duration and frequency are similarly modelled through attributes of their own, although they typically only affect a single entity.
