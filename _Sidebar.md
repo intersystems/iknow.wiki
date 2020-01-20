@@ -4,4 +4,5 @@
 - [[Language Models|LanguageModels]]
 - [[Interfaces]]
 - [[Tools]]
+- [[Projects]]
 - [[Contributors]]
