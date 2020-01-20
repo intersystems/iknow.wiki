@@ -1,0 +1,3 @@
+A number of [[Language Model|Language-Models]] development tools have been developed over the years to help manage, test and load iKnow KB files. However, most of these were developed on the InterSystems IRIS Data Platform (from which iKnow was open sourced in 2020) and have yet to be ported to a more general-purpose platform (see also [[Projects]]).
+
+When there's interest we'll post a list of these utilities and how to use them with the [[InterSystems IRIS Community Edition|https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=ACLOUD]] in the interim.
