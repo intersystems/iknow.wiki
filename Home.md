@@ -1,6 +1,6 @@
 # Welcome to the iKnow wiki!
 
-This is your landing pad for an exciting journey through our NLP engine repository. Pick your favourite link from below to find the best-fitting entry point into the wiki
+This is your landing pad for an exciting journey through our NLP engine repository. Pick your favourite link below to find the best-fitting entry point into wiki space. And if you end up with questions not answered as they should, please file an [[issue|https://github.com/intersystems/iknow/issues]] so we can make things better!
 
 ## I'm a Computational Linguist
 
@@ -17,3 +17,7 @@ If you're looking for the right mechanism to build iKnow into your Intelligent A
 ## I was born to Contribute
 
 Thanks for that! A first sanity test (for us, that is) would be to try and [[build|Build-Process]] the kit on your machine and see if our [[source code]] is up to scratch. Next up are a variety of [[projects]] where we could use a hand.
+
+## I'm a Couch Potato
+
+Well, then here's [[a video|https://www.youtube.com/watch?v=2pQur_PJn_w]] to get you started and [[a whole playlist|https://learning.intersystems.com/course/view.php?id=114]] on the InterSystems-embedded flavour of the software.
