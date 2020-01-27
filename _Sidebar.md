@@ -1,3 +1,4 @@
+[[Home]]
 - [[The iKnow Approach|Approach]]
   - [[Entities]]
   - [[Attributes]]
