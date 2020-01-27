@@ -1,3 +1,5 @@
+# The Build Process
+
 This page provides additional detail on what happens as part of the iKnow build process. For step-by-step build instructions, see the README.md file in the [[main repo|https://github.com/intersystems/iknow]].
 
 ## The Language Models
@@ -14,4 +16,4 @@ When accumulated language model edits to the files in ```/kb``` represent a comp
 
 ## The Code
 
-Once the Language Models are compiled into .inl files in ```/modules/aho/inl/```, a regular C++ build (through Visual Studio .sln or a Makefile) turns the full codebase into the required .dll or .so files.
+Once the Language Models are compiled into .inl files in ```/modules/aho/inl/```, a regular C++ build (through Visual Studio .sln or a Makefile) turns the full codebase into the required .dll or .so files. See [[here|Source Code]] for an introduction on the important sections of our source code.
