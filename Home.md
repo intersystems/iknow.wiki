@@ -8,11 +8,11 @@ If you have a background in linguistics, NLP or are just excited about language,
 
 ## I'm a Data Scientist
 
-Perhaps you already have your mind set on a particular problem that needs ML tackling and might benefit from, say, more accurate [[negation detection|Attributes]] for words or phrases. Look at our list of [[interfaces]] and pick the one closest to your favourite ML or Feature Engineering toolkit. You may need or want (or need) to [[build|Build-Process]] the engine too.
+Perhaps you already have your mind set on a particular problem that needs ML tackling and might benefit from, say, more accurate [[negation detection|Attributes]] for words or phrases. Look at our list of [[APIs]] and pick the one closest to your favourite ML or Feature Engineering toolkit. You may need or want (or need) to [[build|Build-Process]] the engine too.
 
 ## I'm a Software Engineer
 
-If you're looking for the right mechanism to build iKnow into your Intelligent Applications (such as [[these|Related-Work]]), take a look at the [[code|Source-Code]] and [[build process]] before checking which [[interface|Interfaces]] works best for your app.
+If you're looking for the right mechanism to build iKnow into your Intelligent Applications (such as [[these|Related-Work]]), take a look at the [[code|Source-Code]] and [[build process]] before checking which [[API|APIs]] works best for your app.
 
 ## I was born to Contribute
 
