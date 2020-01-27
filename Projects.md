@@ -8,7 +8,7 @@ Some of the development projects we're interested in pursuing, and would welcome
 
 - Finish multithreading support
 
-## [[Interface|Interfaces]] work
+## [[API|APIs]] work
 - **Python access** - a lightweight Cython-based wrapper around the core C++ engine, returning the full iKnow output
 - **SpaCy support** - use [[SpaCy's extension mechanism|https://spacy.io/api]] to populate Tokens and Spans with iKnow output
 
