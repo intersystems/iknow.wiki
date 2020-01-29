@@ -15,7 +15,7 @@ The following authors have made :heart: contributions to the iKnow engine and la
 - Masako Ohira
 - Michael Brands
 - Mieke Van der Heyden
-- Naomi Leclerq
+- Naomi Leclercq
 - Saskia Debergh
 - Scott Jones
 - Tom Woodfin
