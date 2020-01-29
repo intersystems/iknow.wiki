@@ -52,3 +52,5 @@ Time, duration and frequency are similarly modelled through attributes of their 
 
 ## Certainty
 Detection of Certainty markers and their span is under development. The implementation will resemble that of Negation detection.
+> _The patient will **probably** recover within 5 days_, but his medication has to be continued until the end of the month.
+
