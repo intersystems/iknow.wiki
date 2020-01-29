@@ -1,6 +1,4 @@
-### KB file overview
-
-A KB consists of seven or eight csv files:
+A language model or knowledgebase (KB) consists of seven or eight csv files:
 
 | Contents | Filename (source) | Filename (compiled) | Description |
 |----------|-------------------|---------------------|-------------| 
