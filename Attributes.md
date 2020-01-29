@@ -13,6 +13,8 @@ This genesis of attributes, starting from word-level markers whose effect is exp
 ## Semantic Attributes supported by iKnow
 Semantic Attributes come in different types, that can be thought of as largely orthogonal annotations of sequences of entities in a sentence. In other words, an entity occurrence can be attributed by any number and combination of attributes, or none at all. 
 
+An overview of which attributes are available in which language models can be found on [[Language model guidelines]].
+
 ### Negation
 
 Linguistic negation is the most straightforward attribute supported by iKnow. Negation turns an affirmative statement into its opposite, a denial. Attribute markers for negation are mostly universal across domains and included in the language models. They include terms such as "no", "not", "without", etc.
@@ -20,7 +22,7 @@ Linguistic negation is the most straightforward attribute supported by iKnow. Ne
 > Examination of the engines indicated ***no** evidence of a mechanical defect or ingestion of birds or ice*.
 > _The patient **did not** demonstrate a real cardiovascular response_.
 
-In rare cases where domain-specific or otherwise new negation markers would need to be recognised by iKnow, you can apply a [[User Dictionary]] to which additional marker terms have been added
+In rare cases where domain-specific or otherwise new negation markers would need to be recognised by iKnow, you can apply a [[User Dictionary]] to which additional marker terms have been added.
 
 ### Positive & Negative Sentiment
 
@@ -39,7 +41,7 @@ For example, if "hated" is specified as having a negative sentiment attribute, a
 
 Negative sentiment would affect "rain" and positive sentiment would affect "running shoes".
 
-Sentiment attributes are supported for the following languages: English, German, Portuguese, Russian, and Ukrainian. Sentiment attributes are not currently supported for Japanese. 
+Sentiment attributes are supported for all languages except for Japanese. 
 
 Note that because of its linguistic role, (linguistic) negation may play a role in how an attribute like sentiment should be interpreted. For example, in the sentence "the opera wasn't very good", the negation marker "wasn't" affects the positive sentiment that is triggered by the positive sentiment marker "good". You can either address these overlapping attribute cases in post-processing or include the negated phrases as marker terms themselves (e.g. adding "didn't like" as a negative sentiment marker).
 
