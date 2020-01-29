@@ -3,6 +3,8 @@
   - [[Entities]]
   - [[Attributes]]
 - [[Language Models|Language-Models]]
+  - [[Language model files]]
+  - [[Language model guidelines]]
 - [[Source Code]]
   - [[Build Process|Build-Process]]
   - [[Unit Tests]]
