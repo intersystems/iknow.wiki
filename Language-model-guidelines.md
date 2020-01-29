@@ -7,7 +7,10 @@ Which parts of a sentence should become Concept? Relation? PathRelevant? NonRele
 Currently implemented attributes are Negation, Sentiment, Time/Frequency/Duration and Measurement. Certainty will be added in the near future. Not all attributes are supported in all languages.
 
 Overview:
-|	NEGATION	SENTIMENT	TIME	MEASUREMENT |
+| NEGATION | SENTIMENT         | TIME                | MEASUREMENT |
+|----------|-------------------|---------------------|-------------| 
+
+|	|NEGATION	SENTIMENT	TIME	MEASUREMENT |
 |-----------------------------------------------------------|
 |English	|X	|X	|3 attributes: Time, Frequency, Duration	X|
 |Czech	|X	|X	|X 	|-|
