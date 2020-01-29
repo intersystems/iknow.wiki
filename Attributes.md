@@ -17,7 +17,8 @@ Semantic Attributes come in different types, that can be thought of as largely o
 
 Linguistic negation is the most straightforward attribute supported by iKnow. Negation turns an affirmative statement into its opposite, a denial. Attribute markers for negation are mostly universal across domains and included in the language models. They include terms such as "no", "not", "without", etc.
 
-[TODO: examples]
+> Examination of the engines indicated ***no** evidence of a mechanical defect or ingestion of birds or ice*.
+> _The patient **did not** demonstrate a real cardiovascular response_.
 
 In rare cases where domain-specific or otherwise new negation markers would need to be recognised by iKnow, you can apply a [[User Dictionary]] to which additional marker terms have been added
 
@@ -48,3 +49,6 @@ In many types of documents, rather concrete pieces of structured information are
 Next to annotating the raw number and unit, iKnow will also use attribute expansion rules to identify the other concepts "involved" in the measurement. Thanks to this expansion, the annotated sequence of concepts fully expresses what is being measured, rather than just capturing the measurement alone. For example, in the above example sentence, this expansion will include the concept "public transport alternatives". These expanded attributes are useful in both directions: on the one hand they allow a user to quickly bring up all the *measurable facts* in a document through highlighting or displaying them in a list format. In the other direction, if a user is looking for all mentions of a concept like "tumour" to derive tumour size information from a potentially long report, those can now be limited to the fragments where this concept is mentioned in the context of a measurement, skipping many other less relevant occurrences.
 
 Time, duration and frequency are similarly modelled through attributes of their own, although they typically only affect a single entity.
+
+## Certainty
+Detection of Certainty markers and their span is under development. The implementation will resemble that of Negation detection.
