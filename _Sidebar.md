@@ -1,5 +1,5 @@
 - [[Home]]
-- [[The iKnow Approach|Approach]]
+- [[The iKnow Approach|The-iKnow-Approach]]
   - [[Entities]]
   - [[Attributes]]
 - [[Language Models|Language-Models]]
