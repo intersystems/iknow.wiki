@@ -19,8 +19,8 @@ An overview of which attributes are available in which language models can be fo
 
 Linguistic negation is the most straightforward attribute supported by iKnow. Negation turns an affirmative statement into its opposite, a denial. Attribute markers for negation are mostly universal across domains and included in the language models. They include terms such as "no", "not", "without", etc.
 
-> Examination of the engines indicated ***no** evidence of a mechanical defect or ingestion of birds or ice*.
-> _The patient **did not** demonstrate a real cardiovascular response_.
+> **Examination** of _the_ **engines** indicated **\[no evidence** of _a_ **mechanical defect** or **ingestion** of **birds** or **ice.\]**  
+> _The_ **\[patient** did not demonstrate _a_ **real cardiovascular response.\]**
 
 In rare cases where domain-specific or otherwise new negation markers would need to be recognised by iKnow, you can apply a [[User Dictionary]] to which additional marker terms have been added.
 
@@ -37,7 +37,7 @@ Because sentiment terms are typically highly specific to the subject area of the
 
 For example, if "hated" is specified as having a negative sentiment attribute, and "amazing" is specified as having a positive sentiment attribute, when iKnow applies them to the sentence:
 
-> I hated the rain outside, but the running shoes were amazing.
+> **\[**_**I**_ hated _the_ **rain** outside **\]**, but _the_ **\[running shoes** were amazing **\]**.
 
 Negative sentiment would affect "rain" and positive sentiment would affect "running shoes".
 
@@ -54,5 +54,5 @@ Time, duration and frequency are similarly modelled through attributes of their 
 
 ## Certainty
 Detection of Certainty markers and their span is under development. The implementation will resemble that of Negation detection.
-> _The patient will **probably** recover within 5 days_, but his medication has to be continued until the end of the month.
+> _The_ **\[patient** will probably recover within **5 days\]**, but ***his*** **medication** has to be continued until _the_ **end** of _the_ **month**.
 
