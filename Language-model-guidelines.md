@@ -14,7 +14,7 @@ For some categories, their role depends on their use: an adverb that modifies a 
 
 
 ## Attributes
-Currently implemented attributes are Negation, Sentiment, Time/Frequency/Duration and Measurement. Certainty will be added in the near future. Not all attributes are supported in all languages.
+Currently implemented attributes are Negation, Sentiment, Time (covering Time, Frequency and Duration) and Measurement. Certainty will be added in the near future. Not all attributes are supported in all languages.
 
 Overview:
 
@@ -25,7 +25,7 @@ Overview:
 |Dutch | X | X | only vague time expressions | - |
 |French | X | X | - | - |
 |German | X | X | - | - |
-|Japanese | only markers | - | X | - |
+|Japanese | only markers | X | 2 attributes: Time (includes Duration) and Frequency | - |
 |Portuguese | X | X | X | - |
 |Russian | X | X | only vague time expressions | - |
 |Spanish | X | X | - | - |
