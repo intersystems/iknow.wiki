@@ -4,7 +4,7 @@ This is your landing pad for an exciting journey through our NLP engine reposito
 
 ## I'm a Computational Linguist
 
-If you have a background in linguistics, NLP or are just excited about language, take a look at our [[approach]] to identify [[entities]] and their [[context|Attributes]] in natural language text. Or skip the intro and dive straight into our [[Language Models]].
+If you have a background in linguistics, NLP or are just excited about language, take a look at our [[approach|The-iKnow-Approach]] to identify [[entities]] and their [[context|Attributes]] in natural language text. Or skip the intro and dive straight into our [[Language Models]].
 
 ## I'm a Data Scientist
 
