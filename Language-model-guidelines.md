@@ -25,11 +25,11 @@ Overview:
 |Dutch | X | X | only vague time expressions | - |
 |French | X | X | - | - |
 |German | X | X | - | - |
-|Japanese | only markers | X | 2 attributes: Time (includes Duration) and Frequency | - |
+|Japanese | only markers | - | 2 attributes: Time (includes Duration) and Frequency | - |
 |Portuguese | X | X | X | - |
 |Russian | X | X | only vague time expressions | - |
 |Spanish | X | X | - | - |
-|Swedish | X | S | only vague time expressions | - |
+|Swedish | X | X | only vague time expressions | - |
 |Ukrainian | X | X | X | - |
 
 
