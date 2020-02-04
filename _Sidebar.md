@@ -1,5 +1,5 @@
 - [[Home]]
-- [[The iKnow Approach|The-iKnow-Approach]]
+- [[The iKnow Approach]]
   - [[Entities]]
   - [[Attributes]]
 - [[Language Models|Language-Models]]
@@ -12,5 +12,5 @@
 - [[Dev Tools]]
 - [[Projects]]
 - [[Related Work|Related-Work]]
-- [[iKnow-Terminology]]
+- [[iKnow Terminology]]
 - [[Contributing]]
