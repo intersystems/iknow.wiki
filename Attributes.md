@@ -52,7 +52,6 @@ Next to annotating the raw number and unit, iKnow will also use attribute expans
 
 Time, Duration and Frequency exist as three separate attributes. However, only the English language model distinguishes between the three attributes. Some models use Time for all time-related entities. The extension of the attributes to all language models is work in progress. For a state-of-affairs, see the table on [[Language model guidelines]]. Many time-related entities don't have a span.
 
-## Certainty
+### Certainty
 Detection of Certainty markers and their span is under development. The implementation will resemble that of Negation detection.
 > The **\[CERTAINTY: patient** <u>will probably recover within</u> **5 days\]**, <u>but</u> _his_ **medication** <u>has to be continued until</u> the **end** <u>of</u> the **month**.
-
