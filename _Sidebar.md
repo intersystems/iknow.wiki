@@ -2,6 +2,7 @@
 - [[The iKnow Approach]]
   - [[Entities]]
   - [[Attributes]]
+  - [[User Dictionary|User-Dictionary]]
 - [[Language Models|Language-Models]]
   - [[Language model files]]
   - [[Language model guidelines]]
