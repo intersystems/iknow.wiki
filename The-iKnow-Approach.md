@@ -13,7 +13,7 @@ Identifying the non-Concept parts is not always straightforward. The English wor
 
 > _They_ <u>published</u> the **results** | **two weeks ago**.
 
-A sequence of Concepts, Relations and PathRelevant entities is called a "**Path**". Paths show the context of the entities and they create the level on which the scope of semantic attributes is calculated.
+A sequence of Concepts, Relations and PathRelevant entities is called a "**Path**". Paths show the context of the entities, and they create the level on which the scope of semantic attributes is calculated.
 
 > Indexed sentence: **Two months** <u>after</u> the **renal failure**, the **patient** <u>was no longer on</u> **dialysis**.  
 > Path with attribute scopes: \[TIME: **Two months** <u>after</u> the **renal failure** \], the \[NEGATION: **patient** <u>was no longer on</u> **dialysis**\].
