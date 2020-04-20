@@ -4,6 +4,7 @@ The following related projects, initiatives and repositories involve iKnow, many
 
 ### Based on InterSystems IRIS
 
+- **[[COVID-19 Content Navigator|https://covid19nlp.intersystems.com]]** - based on the CORD-19 public research database
 - [[iKnow Entity Browser|https://community.intersystems.com/post/explore-text-data-intersystems-iknow-entity-browser]]
 - [[Set Analysis Demo|https://community.intersystems.com/post/iknow-demo-apps-part-2-set-analysis-demo]]
 - [[Dictionary Builder Demo|https://community.intersystems.com/post/iknow-demo-apps-part-3-dictionary-builder-demo]]
