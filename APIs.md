@@ -8,15 +8,28 @@ This page offers an overview of the programmatic interfaces into the [[entities]
 
 The iKnow engine is written in C++ and therefore this is the primary interface into its functionality.
 
-```
-iKnowEngine::index()
+The main C++ API file is `engine.h` (modules\engine\src), defining the class `iKnowEngine` with the main entry point:
+
+```C++
+index(TextSource, language)
 ```
 
-See also the wiki section on our [[source code]]
+After indexing all data is stored in `iknowdata::Text_Source m_index`. "iknowdata" is the namespace used for all classes that contain meaningful data :
+- `iknowdata::struct Entity` : represents a text entity after indexing.
+- `iknowdata::struct Sent_Attribute` : represents an attribute sentence marker.
+- `iknowdata::struct Path_Attribute_Span` : represents a span in the sentence' path after attribute expansion.
+- `iknowdata::struct Sentence` : represents a sentence in the text source after indexing.
+- `iknowdata::Sentence::Path` : represents a path in a sentence.
+- `iknowdata::struct Text_Source` : represents the whole text after indexing.
+
+`enginetest.cpp` (modules\enginetest\enginetest.cpp) has a demo function (`void a_short_demo(void)`) that explains every step from indexing to retrieving the results. See also the wiki section on our [[source code]]
+
+⚠️ The main `iKnowEngine::index()` method currently has 2 limitations : it only works synchronously and single threaded. A mutex is used to synchronize threads internally, no protection is needed from the side of the client.
+
 
 ### Python
 
-The C++ library is also exposed through Cython for easy access from Python. See [[here|Python+Interface]] for more on getting started.
+The C++ library is also exposed through CPython for easy access from Python. See [[here|Getting-Started]] for more on getting started.
 
 ## Integrations
 
