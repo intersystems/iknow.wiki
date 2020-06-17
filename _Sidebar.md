@@ -3,6 +3,7 @@
   - [[Entities]]
   - [[Attributes]]
   - [[User Dictionary|User-Dictionary]]
+- [[Python Interface]]
 - [[Language Models|Language-Models]]
   - [[Files|Language model files]]
   - [[Guidelines|Language model guidelines]]
