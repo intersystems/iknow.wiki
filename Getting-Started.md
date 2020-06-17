@@ -8,31 +8,33 @@ The easiest way to see for yourself what iKnow does with text is by giving it a 
 
 2. From your Python prompt, instantiate the engine and start indexing:
 
-   ```
+   ```Python
    import iknowpy
-   import pprint
    
    engine = iknowpy.iKnowEngine()
 
-   print('Languages Set:')
-   print(engine.get_languages_set(), end='\n\n')
+   # show supported languages
+   print(engine.get_languages_set())
 
-   print('Input text:')
+   # index some text
    text = 'This is a test of the Python interface to the iKnow engine.'
-   print(text, end='\n\n')
-
    engine.index(text, 'en')
 
-   print('Index:')
-   pp = pprint.PrettyPrinter()
-   pp.pprint(engine.m_index)
+   # print the raw results
+   print(engine.m_index)
+
+   # or make it a little nicer
+   for s in engine.m_index['sentences']:
+     for e in s['entities']:
+       print('<'+e['type']+'>'+e['index']+'</'+e['type']+'>', end=' ')
+     print('\n')
    ```
 
 If you are looking for another programming language or interface, check out the other [[APIs]]. For more on the Python interface, read on!
 
 # The Python Interface
 
-The `iknowpy` wrapper module provides a [Python interface|] to the iKnow engine. It defines the class "iKnowEngine" and its main method, `iKnowEngine.index()`. After indexing, all data is stored in the `m_index` property, represented as nested dictionaries and lists.
+The `iknowpy` wrapper module provides a Python interface to the iKnow engine. It defines the class `iKnowEngine` and its main method, `iKnowEngine.index()`. After indexing, all data is stored in the `m_index` property, represented as nested dictionaries and lists.
 - `m_index['sentences']` : a list of sentences in the text source after indexing.
 - `m_index['sentences'][i]` : the i<sup>th</sup> sentence in the text source after indexing.
 - `m_index['sentences'][i]['entities']` : a list of text entities in the i<sup>th</sup> sentence after indexing.
