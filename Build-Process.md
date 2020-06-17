@@ -1,5 +1,3 @@
-# The Build Process
-
 This page provides additional detail on the tasks and artefacts involved with building the iKnow engine.
 
 - [[The Language Models|Build-Process#the-language-models]]
@@ -10,9 +8,9 @@ This page provides additional detail on the tasks and artefacts involved with bu
 - [[The Python Interface|Build-Process#the-python-interface]]
 
 
-## The Language Models
+# The Language Models
 
-### Context
+## Context
 
 The iKnow engine relies on [[Language Models]] (also known as *Knowledge Bases* or simply "*KB*") for its language-specific parsing of sentences. A KB's source is expressed as a set of CSV files, which are not containing outright code but capture linguistic tokens, rules and other metadata specific to a language, plus some comments and sample sentences. These files are maintained under [[/kb|https://github.com/intersystems/iknow/tree/master/kb]] in a human-readable (and editable) source format, usually through simple text editors like [[Notepad++|https://notepad-plus-plus.org/]]. 
 
@@ -20,7 +18,7 @@ When accumulated language model edits to the files in ```/kb``` represent a comp
 - Data in ```lexrep.csv``` is compiled into a C++ state machine that ends up in .inl files in ```/modules/aho/inl/<language>/lexrep/```, enabling high-performance matching of input text to the linguistic tokens on which iKnow bases its parsing
 - Data in the other csv files gets loaded as shared memory dumps to enable efficient runtime loading
 
-### Compilation steps
+## Compilation steps
 
 In case you made any changes to the source .csv files, the `iKnowLanguageCompiler` project takes care of transforming them into those runtime formats. If you haven't, you can skip this step. Since the language compiler relies on common parts, you'll need to build the `iKnowEngineTest` program as described below before building `iKnowLanguageCompiler`. 
 This should result in a new executable:
@@ -29,7 +27,7 @@ This should result in a new executable:
 
 Open a command window, change directory to ```<repo_root>\kit\x64\(Debug|Release)\bin\```, and run the program with the requested language code (eg: `IKnowLanguageCompiler.exe en` for building the English language model). If no language parameter is supplied, all language models will be rebuilt. After the build process, you must rebuild the test program to pick up the new language models.
 
-### Inputs and outputs
+## Inputs and outputs
 
 It is important to understand the in- and output of this process. The input consists of a collection of csv-files, representing the language model as assembled by a qualified linguist:
 
@@ -47,15 +45,15 @@ It is important to understand the in- and output of this process. The input cons
 
 The language compiler must be run from its `/bin` directory, and knows the input and output directories, so there is no need for any configuration. If you would like to change these, you'll have to edit the source code. After rebuilding a language model data, a new build of the language module itself is needed, since this binary data is hard coded for maximum speed.
 
-## The C++ Source Code
+# The C++ Source Code
 
 Once the Language Models are compiled into .inl files in ```/modules/aho/inl/```, a regular C++ build (through Visual Studio .sln or a Makefile) turns the full codebase into the required .dll or .so files. Note that this code repository contains pre-compiled versions of the language models, so the above step is only required if you made changes to the .csv files.
 
 See [[here|Source Code]] for an introduction on the important sections of the iKnow source code. [ICU](http://site.icu-project.org/) (header files and libraries) is the only dependency for this project.
 
-### Building on Windows
+## Building on Windows
 
-#### Step 1: Setting up project dependencies
+### Step 1: Setting up project dependencies
 
 1. Download the Win64 binaries for a recent release of the [ICU library](https://github.com/unicode-org/icu/releases/) (e.g. [version 65.1](https://github.com/unicode-org/icu/releases/tag/release-65-1)) and unzip to ```<repo_root>/thirdparty/icu``` (or a local folder of your choice).
 
@@ -69,7 +67,7 @@ See [[here|Source Code]] for an introduction on the important sections of the iK
   </PropertyGroup>
 ```
 
-#### Step 2: Building the modules
+### Step 2: Building the modules
 
 1. Open the Solution file ```<repo_root>\modules\iKnowEngine.sln``` in Visual Studio. We used Visual Studio Community 2019
 
@@ -79,7 +77,7 @@ See [[here|Source Code]] for an introduction on the important sections of the iK
 
 4. Build the solution, it will build all 29 projects.
 
-#### Step 3: Testing the indexer
+### Step 3: Testing the indexer
 
 Once building has succeeded, you can run the test program, depending on which build config you chose:
 
@@ -93,16 +91,16 @@ Alternatively, you can also start a debugging session in Visual Studio and walk 
 The iKnow indexing demo program will index one sentence for each of the 11 languages, and write out the sentence boundaries. That's of course not very spectacular by itself, but future iterations of this demo program will expose more of the entity and context information iKnow detects. See also the [[Python Interface]] for more quick ways to test
 
 
-### On Linux / Unix
+## On Linux / Unix
 
-#### Step 1: Setting up project dependencies
+### Step 1: Setting up project dependencies
 
 1. Download the proper binaries for a recent release of the [ICU library](https://github.com/unicode-org/icu/releases/) (e.g. [version 65.1](https://github.com/unicode-org/icu/releases/tag/release-65-1)) and untar to ```<repo_root>/thirdparty/icu``` (or a local folder of your choice). 
 
 2. Save the path you untarred the archive to a ```ICUDIR``` environment variable.
    Note that your ICU download may have a relative path inside the tar archive, so you may need to use ```--strip-components=4``` or manually reorganise to make sure the ```${ICUDIR}/include``` leads where you'd expect it to lead.
 
-#### Step 2: Building the modules
+### Step 2: Building the modules
 
 1. Set the ```IKNOWPLAT``` environment variable to the target platform of your choice: e.g. "lnxubuntux64", "lnxrhx64" or "macx64"
    
@@ -113,11 +111,11 @@ The iKnow indexing demo program will index one sentence for each of the 11 langu
    ```
 
 
-### Building in Docker
+## Building in Docker
 
 While primarily useful for build-testing convenience, we're also providing a `Dockerfile` that stuffs the code in a clean container with the required ICU libraries. If your Linux / Unix build doesn't seem to work, perhaps a quick look at this Dockerfile will help nail down where trouble starts.
 
-#### Step 1: Building the container
+### Step 1: Building the container
 
 1. Optionally open the ```Dockerfile``` to change the ICU library version to use
   
@@ -128,7 +126,7 @@ While primarily useful for build-testing convenience, we're also providing a `Do
   ```
    This will automatically download the ICU library of your choice and register its path for onward building.
 
-#### Step 2: Building the iKnow modules
+### Step 2: Building the iKnow modules
 
 1. Start and step into the container using ```docker run```:
 
@@ -144,7 +142,7 @@ cd /usr/src/iknow
 make all
 ```
 
-#### Step 3: Testing iKnow
+### Step 3: Testing iKnow
 
 3. ```make test``` will build and run the testprogram ("iknowenginetest"). You will find the testprogram in /usr/src/iknow/kit/lnxubuntux64/release/bin
 
@@ -154,15 +152,15 @@ make test
 ```
 
 
-## The Python Interface
+# The Python Interface
 
 The `iknowpy` module brings the iKnow engine capabilities to Python ≥3.5 and is currently supported on Windows, Mac OS, and Linux. The following directions refer to the commands ```pip``` and ```python```. On some platforms, these commands use Python 2 by default, in which case you should execute ```pip3``` and ```python3``` instead to ensure that you are using Python 3.
 
-### Step 1: Build the iKnow engine
+## Step 1: Build the iKnow engine
 
 Build the iKnow engine following the above directions. If you are on Windows, choose the "Release|x64" configuration.
 
-### Step 2: Setting up Python dependencies
+## Step 2: Setting up Python dependencies
 
 1. Install Python ≥3.5. Ensure that the installation includes Python header files.
 
@@ -175,7 +173,7 @@ Build the iKnow engine following the above directions. If you are on Windows, ch
 3. If you are on Mac OS, ensure that the `otool` and `install_name_path` command-line tools are present. They should be available if you have XCode installed with command-line developer tools.
    If you are on Linux, ensure that the `patchelf` tool is present. You can install it using the package manager on your machine.
 
-### Step 3: Building and installing the iknowpy module
+## Step 3: Building and installing the iknowpy module
 
 Open a command shell in the directory `<repo_root>/modules/iknowpy` and execute the setup script. This builds `iknowpy`, creates a package containing `iknowpy` and its dependencies, and installs the package.
 
@@ -183,13 +181,13 @@ Open a command shell in the directory `<repo_root>/modules/iknowpy` and execute 
 python setup.py install
 ```
 
-### Step 4: Testing the iknowpy module
+## Step 4: Testing the iknowpy module
 
-The scripts at `<repo_root>/modules/iknowpy/tests/` provide example of how to use `iknowpy`. Run the scripts to call a few iKnow functions from Python and print their results.
+The scripts at `<repo_root>/modules/iknowpy/tests/` provide example of how to use `iknowpy`. Run the scripts to call a few iKnow functions from Python and print their results. See [[Getting-Started]] for more on the various entry points.
 
 :warning: If you are testing `iknowpy` via the Python interactive console, do not do so in the `<repo_root>/modules/iknowpy` working directory. Because of how Python resolves module names, importing `iknowpy` will cause Python to try importing the source package `<repo_root>/modules/iknowpy/iknowpy` instead of the installed package, resulting in an import error.
 
-### Step 5: (Optional) Building a Wheel and Uploading to PyPI
+## Step 5: (Optional) Building a Wheel and Uploading to PyPI
 
 A wheel is a pre-built package that includes `iknowpy` and its dependencies (the iKnow engine and ICU) and can be installed using ```pip install iknowpy```. A single wheel is specific to the build platform and the minor version of Python (e.g. 3.7 or 3.8) used to build the wheel. Thus, a wheel must be built for every platform and minor Python version for which a simple installation using pip is desired. Unless otherwise noted, these instructions provide an example of how wheels for `iknowpy 0.0.3` for Python 3.8 were built and uploaded to PyPI. To build a later version of `iknowpy` or to build for a different version of Python, you can adapt these directions.
 
@@ -199,7 +197,7 @@ To upload to PyPI, you need the twine package. You also need an account at PyPI.
 pip install -U twine
 ```
 
-#### On Windows
+### On Windows
 
 1. Open a command shell in the directory `<repo_root>/modules/iknowpy`.
 
@@ -215,7 +213,7 @@ pip install -U twine
    twine upload dist/iknowpy-0.0.3-cp38-cp38-win_amd64.whl
    ```
 
-#### On Mac OS
+### On Mac OS
 
 Decide the minimum version of Mac OS that the wheel will support. Ensure that the iKnow engine, ICU, and Python were built with support for this version. Python distributions from https://www.python.org/downloads/mac-osx are the best for this situation, as they tend to be the distributions that are maximally compatible with different Mac OS versions. The following directions assume a minimum target version of Mac OS X 10.9, but you can adapt them to suit your preferences.
 
@@ -234,7 +232,7 @@ Decide the minimum version of Mac OS that the wheel will support. Ensure that th
    twine upload dist/iknowpy-0.0.3-cp38-cp38-macosx_10_9_x86_64.whl
    ```
 
-#### On Linux
+### On Linux
 
 In general, binaries built on one Linux distribution might not be directly runnable on another Linux distribution. If all you want is a wheel that is compatible with the build platform and its binary compatible platforms, simply execute the following in the directory `<repo_root>/modules/iknowpy`.
 
