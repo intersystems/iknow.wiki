@@ -1,12 +1,34 @@
-The `iknowpy` module brings the iKnow engine capabilities to Python ≥3.5 and is currently supported on Windows, Mac OS, and Linux. 
+The easiest way to see for yourself what iKnow does with text is by giving it a try! Thanks to our Python interface, that only takes two simple steps:
 
-# Python Quickstart
+1. Use `pip` to install the `iknowpy` module as follows:
 
-To start working with iKnow from Python, just pip-install the `iknowpy` module as follows:
+   ```
+   pip install iknowpy
+   ```
 
-```
-pip install iknowpy
-```
+2. From your Python prompt, instantiate the engine and start indexing:
+
+   ```
+   import iknowpy
+   import pprint
+   
+   engine = iknowpy.iKnowEngine()
+
+   print('Languages Set:')
+   print(engine.get_languages_set(), end='\n\n')
+
+   print('Input text:')
+   text = 'This is a test of the Python interface to the iKnow engine.'
+   print(text, end='\n\n')
+
+   engine.index(text, 'en')
+
+   print('Index:')
+   pp = pprint.PrettyPrinter()
+   pp.pprint(engine.m_index)
+   ```
+
+If you are looking for another programming language or interface, check out the other [[APIs]]. For more on the Python interface, read on!
 
 # The Python Interface
 
