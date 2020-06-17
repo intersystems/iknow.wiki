@@ -6,14 +6,17 @@ This page offers an overview of the programmatic interfaces into the [[entities]
 
 ### C++
 
+The iKnow engine is written in C++ and therefore this is the primary interface into its functionality.
+
 ```
 iKnowEngine::index()
 ```
+
 See also the wiki section on our [[source code]]
 
 ### Python
 
-WIP
+The C++ library is also exposed through Cython for easy access from Python. See [[here|Python+Interface]] for more on getting started.
 
 ## Integrations
 
