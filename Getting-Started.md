@@ -34,7 +34,9 @@ If you are looking for another programming language or interface, check out the 
 
 # The Python Interface
 
-The `iknowpy` wrapper module provides a Python interface to the iKnow engine. It defines the class `iKnowEngine` and its main method, `iKnowEngine.index()`. After indexing, all data is stored in the `m_index` property, represented as nested dictionaries and lists.
+The `iknowpy` wrapper module provides a Python interface to the iKnow engine. It defines the class `iKnowEngine` and its main method, `iKnowEngine.index()`. 
+
+After indexing, all data is stored in the `m_index` property, represented as nested dictionaries and lists.
 - `m_index['sentences']` : a list of sentences in the text source after indexing.
 - `m_index['sentences'][i]` : the i<sup>th</sup> sentence in the text source after indexing.
 - `m_index['sentences'][i]['entities']` : a list of text entities in the i<sup>th</sup> sentence after indexing.
@@ -44,6 +46,15 @@ The `iknowpy` wrapper module provides a Python interface to the iKnow engine. It
 - `m_index['proximity']` : the proximity pairs in the text source after indexing.
 
 See `<repo_root>/modules/iknowpy/tests/test.py` for a basic example of how to use the module.
+
+## Debug output
+
+To enable full, verbose debug output, use the trace flag when calling the `index()` function and review the trace output in the `m_traces` property:
+
+```Python
+engine.index(text, 'en', True)
+print(engine.m_traces)
+```
 
 ## Availability
 
