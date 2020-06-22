@@ -152,9 +152,11 @@ make test
 ```
 
 
-# The Python Interface
+# Building the Python Interface
 
-The `iknowpy` module brings the iKnow engine capabilities to Python ≥3.5 and is currently supported on Windows, Mac OS, and Linux. The following directions refer to the commands ```pip``` and ```python```. On some platforms, these commands use Python 2 by default, in which case you should execute ```pip3``` and ```python3``` instead to ensure that you are using Python 3.
+The `iknowpy` Python module brings the iKnow engine capabilities to Python ≥3.5 on Windows, Mac OS, and Linux. We use [Travis CI](https://travis-ci.com) to build `iknowpy` automatically and deploy it to the [Python Package Index](https://pypi.org). To trigger a new build and deployment, simply increment the version in `<repo_root>/modules/iknowpy/iknowpy/version.py` in the master branch and push the associated commit. If your push contains multiple commits, ensure that the version increment occurs in the final commit in the push; otherwise, automatic deployment will not be triggered.
+
+If you want to build the Python interface locally, read on. The following directions refer to the commands ```pip``` and ```python```. On some platforms, these commands use Python 2 by default, in which case you should execute ```pip3``` and ```python3``` instead to ensure that you are using Python 3.
 
 ## Step 1: Build the iKnow engine
 
@@ -171,7 +173,7 @@ Build the iKnow engine following the above directions. If you are on Windows, ch
    ```
 
 3. If you are on Mac OS, ensure that the `otool` and `install_name_path` command-line tools are present. They should be available if you have XCode installed with command-line developer tools.
-   If you are on Linux, ensure that the `patchelf` tool is present. You can install it using the package manager on your machine.
+   If you are on Linux, ensure that the `patchelf` tool is present and has version ≥0.9. You can install it using the package manager on your machine, or you can build it from source at https://github.com/NixOS/patchelf/releases.
 
 ## Step 3: Building and installing the iknowpy module
 
@@ -187,15 +189,9 @@ The scripts at `<repo_root>/modules/iknowpy/tests/` provide example of how to us
 
 :warning: If you are testing `iknowpy` via the Python interactive console, do not do so in the `<repo_root>/modules/iknowpy` working directory. Because of how Python resolves module names, importing `iknowpy` will cause Python to try importing the source package `<repo_root>/modules/iknowpy/iknowpy` instead of the installed package, resulting in an import error.
 
-## Step 5: (Optional) Building a Wheel and Uploading to PyPI
+## Step 5: (Optional) Building a Wheel
 
-A wheel is a pre-built package that includes `iknowpy` and its dependencies (the iKnow engine and ICU) and can be installed using ```pip install iknowpy```. A single wheel is specific to the build platform and the minor version of Python (e.g. 3.7 or 3.8) used to build the wheel. Thus, a wheel must be built for every platform and minor Python version for which a simple installation using pip is desired. Unless otherwise noted, these instructions provide an example of how wheels for `iknowpy 0.0.3` for Python 3.8 were built and uploaded to PyPI. To build a later version of `iknowpy` or to build for a different version of Python, you can adapt these directions.
-
-To upload to PyPI, you need the twine package. You also need an account at PyPI.org and have permission to update the `iknowpy` project. You can view the `iknowpy` project on PyPI at https://pypi.org/project/iknowpy/.
-
-```Shell
-pip install -U twine
-```
+A wheel is a pre-built package that includes `iknowpy` and its dependencies (the iKnow engine and ICU). A wheel can be distributed to others and can be installed using `pip`. A single wheel is specific to the build platform and the minor version of Python (e.g. 3.7 or 3.8) used to build the wheel. Thus, a wheel must be built for every platform and minor Python version for which a simple installation using `pip` is desired. Unless otherwise noted, these instructions provide an example of how wheels for `iknowpy 0.0.3` for Python 3.8 were built. To build a later version of `iknowpy` or to build for a different version of Python, you can adapt these directions.
 
 ### On Windows
 
@@ -205,12 +201,6 @@ pip install -U twine
 
    ```Shell
    python setup.py bdist_wheel
-   ```
-
-3. Upload the wheel.
-
-   ```Shell
-   twine upload dist/iknowpy-0.0.3-cp38-cp38-win_amd64.whl
    ```
 
 ### On Mac OS
@@ -226,55 +216,12 @@ Decide the minimum version of Mac OS that the wheel will support. Ensure that th
    python setup.py bdist_wheel --plat-name=macosx-10.9-x86_64
    ```
 
-3. Upload the wheel.
-
-   ```Shell
-   twine upload dist/iknowpy-0.0.3-cp38-cp38-macosx_10_9_x86_64.whl
-   ```
-
 ### On Linux
 
-In general, binaries built on one Linux distribution might not be directly runnable on another Linux distribution. If all you want is a wheel that is compatible with the build platform and its binary compatible platforms, simply execute the following in the directory `<repo_root>/modules/iknowpy`.
+In general, binaries built on one Linux distribution are not directly runnable on another Linux distribution. If all you want is a wheel that is compatible with the build platform and its binary compatible platforms, simply execute the following in the directory `<repo_root>/modules/iknowpy`.
 
 ```Shell
 python setup.py bdist_wheel
 ```
 
-Wheels built this way cannot be uploaded to PyPI, as PyPI does not allow wheels that are specific to a particular Linux distribution. To build a wheel that is compatible with the vast majority of modern Linux distributions, we leverage the [manylinux](https://github.com/pypa/manylinux) project, which is the standard way to distribute pre-built Python extension modules on Linux. The build script `<repo_root>/modules/iknowpy/build_manylinux.sh` is provided for convenience. When run inside a manylinux container, it builds `iknowpy` manylinux wheels for Python 3.5 through 3.8 and uploads the wheels to PyPI.
-
-The script supports the following manylinux images.
-- manylinux2010_x86_64
-- manylinux2010_i686
-- manylinux2014_x86_64
-- manylinux2014_i686
-- manylinux2014_aarch64
-- manylinux2014_ppc64le
-
-The manylinux2010 images produce wheels that are compatible with Linux distributions that are at least as new as CentOS 6, and the manylinux2014 images produce wheels that are compatible with Linux distributions that are at least as new as CentOS 7.
-
-The script takes 4 positional arguments.
-1. TAG: the platform tag (e.g. manylinux2010_x86_64)
-2. ICU_URL: the URL to a .zip source release of ICU (e.g. https://github.com/unicode-org/icu/releases/download/release-67-1/icu4c-67_1-src.zip)
-3. TOKEN: an authentication token for updating the `iknowpy` project on PyPI
-4. BRANCH: (optional, default is "master") iKnow GitHub branch from which to build the wheel
-
-The following instructions indicate how to build and distribute `iknowpy` for Linux x86_64. You can adapt these directions as needed to build manylinux wheels for other platforms.
-
-1. Obtain the manylinux2010_x86_64 docker image and run it interactively.
-
-   ```Shell
-   docker pull quay.io/pypa/manylinux2010_x86_64
-   docker run -it --rm <image>
-   ```
-
-2. In a second shell, copy the build script into the container.
-
-   ```Shell
-   docker cp <repo_root>/modules/iknowpy/build_manylinux.sh <container>:/
-   ```
-
-3. Return to the first shell, which is running the container, and execute the script.
-
-   ```Shell
-   ./build_manylinux.sh manylinux2010_x86_64 https://github.com/unicode-org/icu/releases/download/release-67-1/icu4c-67_1-src.zip <TOKEN> master
-   ```
+To build a wheel that is compatible with the vast majority of modern Linux distributions, you can use the [manylinux](https://github.com/pypa/manylinux) project, which is the standard way to distribute pre-built Python extension modules on Linux. If you want to build a manylinux wheel locally, see `<repo_root>/travis/build_manylinux.sh` to see how our continuous deployment pipeline does it. In short, start up a manylinux Docker container for the desired CPU architecture. Inside the container, build ICU, the iKnow engine, and the Python interface.
