@@ -191,7 +191,7 @@ The scripts at `<repo_root>/modules/iknowpy/tests/` provide example of how to us
 
 ## Step 5: (Optional) Building a Wheel
 
-A wheel is a pre-built package that includes `iknowpy` and its dependencies (the iKnow engine and ICU). A wheel can be distributed to others and can be installed using `pip`. A single wheel is specific to the build platform and the minor version of Python (e.g. 3.7 or 3.8) used to build the wheel. Thus, a wheel must be built for every platform and minor Python version for which a simple installation using `pip` is desired. Unless otherwise noted, these instructions provide an example of how wheels for `iknowpy 0.0.3` for Python 3.8 were built. To build a later version of `iknowpy` or to build for a different version of Python, you can adapt these directions.
+A wheel is a pre-built package that can can be distributed to others and can be installed using `pip`. A single wheel is specific to the build platform and the minor version of Python (e.g. 3.7 or 3.8) used to build the wheel. Thus, a wheel must be built for every platform and minor Python version for which a simple installation using `pip` is desired.
 
 ### On Windows
 
