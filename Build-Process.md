@@ -156,7 +156,10 @@ make test
 
 The `iknowpy` Python module brings the iKnow engine capabilities to Python ≥3.5 on Windows, Mac OS, and Linux. We use [Travis CI](https://travis-ci.com/) to build `iknowpy` automatically and deploy it to [PyPI](https://pypi.org/project/iknowpy/) (Python Package Index). To trigger a new build and deployment, simply increment the version in `<repo_root>/modules/iknowpy/iknowpy/version.py` in the master branch and push the associated commit.
 
-To create a development release of `iknowpy` for testing purposes, you can instead edit the number in `version.py` so that it ends in `.devN`, where `N` is the development build number. Examples are `0.0.12.dev0` and `1.2.3.dev456`. When you push a change to `version.py` that contains a development build number, `iknowpy` is automatically built and deployed to [TestPyPI](https://test.pypi.org/project/iknowpy/), an index separate from PyPI. Once the deployment of the development build is complete, you can install it with ```pip install --index-url https://test.pypi.org/simple/ -U iknowpy```.
+To create a development release of `iknowpy` for testing purposes, you can instead edit the number in `version.py` so that it ends in `.devN`, where `N` is the development build number. Examples are `0.0.12.dev0` and `1.2.3.dev456`. When you push a change to `version.py` that contains a development build number, `iknowpy` is automatically built and deployed to [TestPyPI](https://test.pypi.org/project/iknowpy/), an index separate from PyPI. Once the deployment of the development build is complete, you can install it with
+```pip install --index-url https://test.pypi.org/simple/ -U iknowpy```.
+
+**Note:** If you are pushing multiple commits at once, the edit to `version.py` must occur in the final commit to trigger automatic deployment.
 
 If you want to build the Python interface locally, read on. The following directions refer to the commands ```pip``` and ```python```. On some platforms, these commands use Python 2 by default, in which case you should execute ```pip3``` and ```python3``` instead to ensure that you are using Python 3.
 
