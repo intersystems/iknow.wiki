@@ -88,7 +88,7 @@ Once building has succeeded, you can run the test program, depending on which bu
 
 Alternatively, you can also start a debugging session in Visual Studio and walk through the code to inspect it.
 
-The iKnow indexing demo program will index one sentence for each of the 11 languages, and write out the sentence boundaries. That's of course not very spectacular by itself, but future iterations of this demo program will expose more of the entity and context information iKnow detects. See also the [[Python Interface]] for more quick ways to test
+The iKnow indexing demo program will index one sentence for each of the 11 languages, and write out the sentence boundaries. That's of course not very spectacular by itself, but future iterations of this demo program will expose more of the entity and context information iKnow detects.
 
 
 ## On Linux / Unix
@@ -154,7 +154,9 @@ make test
 
 # Building the Python Interface
 
-The `iknowpy` Python module brings the iKnow engine capabilities to Python ≥3.5 on Windows, Mac OS, and Linux. We use [Travis CI](https://travis-ci.com) to build `iknowpy` automatically and deploy it to the [Python Package Index](https://pypi.org). To trigger a new build and deployment, simply increment the version in `<repo_root>/modules/iknowpy/iknowpy/version.py` in the master branch and push the associated commit. If your push contains multiple commits, ensure that the version increment occurs in the final commit in the push; otherwise, automatic deployment will not be triggered.
+The `iknowpy` Python module brings the iKnow engine capabilities to Python ≥3.5 on Windows, Mac OS, and Linux. We use [Travis CI](https://travis-ci.com/) to build `iknowpy` automatically and deploy it to [PyPI](https://pypi.org/project/iknowpy/) (Python Package Index). To trigger a new build and deployment, simply increment the version in `<repo_root>/modules/iknowpy/iknowpy/version.py` in the master branch and push the associated commit.
+
+To create a development release of `iknowpy` for testing purposes, you can instead edit the number in `version.py` so that it ends in `.devN`, where `N` is the development build number. Examples are `0.0.12.dev0` and `1.2.3.dev456`. When you push a change to `version.py` that contains a development build number, `iknowpy` is automatically built and deployed to [TestPyPI](https://test.pypi.org/project/iknowpy/), an index separate from PyPI. Once the deployment of the development build is complete, you can install it with ```pip install --index-url https://test.pypi.org/simple/ -U iknowpy```.
 
 If you want to build the Python interface locally, read on. The following directions refer to the commands ```pip``` and ```python```. On some platforms, these commands use Python 2 by default, in which case you should execute ```pip3``` and ```python3``` instead to ensure that you are using Python 3.
 
