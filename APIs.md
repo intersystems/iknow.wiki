@@ -17,7 +17,7 @@ index(TextSource, language)
 After indexing all data is stored in `iknowdata::Text_Source m_index`. "iknowdata" is the namespace used for all classes that contain meaningful data :
 - `iknowdata::struct Entity` : represents a text entity after indexing.
 - `iknowdata::struct Sent_Attribute` : represents an attribute sentence marker.
-- `iknowdata::struct Path_Attribute_Span` : represents a span in the sentence' path after attribute expansion.
+- `iknowdata::struct Path_Attribute` : represents a span in the sentence' path after attribute expansion.
 - `iknowdata::struct Sentence` : represents a sentence in the text source after indexing.
 - `iknowdata::Sentence::Path` : represents a path in a sentence.
 - `iknowdata::struct Text_Source` : represents the whole text after indexing.
