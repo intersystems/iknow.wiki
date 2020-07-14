@@ -152,7 +152,7 @@ make test
 ```
 
 
-# Building the Python Interface
+# The Python Interface
 
 The `iknowpy` Python module brings the iKnow engine capabilities to Python ≥3.5 on Windows, Mac OS, and Linux. We use [Travis CI](https://travis-ci.com/github/intersystems/iknow) to build `iknowpy` automatically and deploy it to [PyPI](https://pypi.org/project/iknowpy/) (the Python Package Index). To trigger a new build and deployment, simply increment the version in `<repo_root>/modules/iknowpy/iknowpy/version.py` in the master branch and push the associated commit.
 
