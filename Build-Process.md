@@ -154,7 +154,7 @@ make test
 
 # The Python Interface
 
-The `iknowpy` Python module brings the iKnow engine capabilities to Python ≥3.5 on Windows, Mac OS, and Linux. We use [Travis CI](https://travis-ci.com/github/intersystems/iknow) to build `iknowpy` automatically and deploy it to [PyPI](https://pypi.org/project/iknowpy/) (the Python Package Index). To trigger a new build and deployment, simply increment the version in `<repo_root>/modules/iknowpy/iknowpy/version.py` in the master branch and push the associated commit.
+We use [Travis CI](https://travis-ci.com/github/intersystems/iknow) to build `iknowpy` automatically and deploy it to [PyPI](https://pypi.org/project/iknowpy/) (the Python Package Index). To trigger a new build and deployment, simply increment the version in `<repo_root>/modules/iknowpy/iknowpy/version.py` in the master branch and push the associated commit.
 
 To create a development release of `iknowpy` for testing purposes, you can instead edit the number in `version.py` so that it ends in `.devN`, where `N` is the development build number. Examples are `0.0.12.dev0` and `1.2.3.dev456`. When you push a change to `version.py` that contains a development build number, `iknowpy` is automatically built and deployed to [TestPyPI](https://test.pypi.org/project/iknowpy/), an index separate from PyPI. Once the deployment of the development build is complete, you can install it with pip.
 ```Shell
@@ -231,4 +231,4 @@ In general, binaries built on one Linux distribution are not directly runnable o
 python setup.py bdist_wheel
 ```
 
-To build a wheel that is compatible with the vast majority of modern Linux distributions, you can use the [manylinux](https://github.com/pypa/manylinux) project, which is the standard way to distribute pre-built Python extension modules on Linux. If you want to build a manylinux wheel locally, see `<repo_root>/travis/build_manylinux.sh` to see how our continuous deployment pipeline does it. In short, start up a manylinux Docker container for the desired CPU architecture. Inside the container, build ICU, the iKnow engine, and the Python interface.
+To build a wheel that is compatible with the vast majority of modern Linux distributions, you can use the [manylinux](https://github.com/pypa/manylinux) project, which is the standard way to distribute pre-built Python extension modules on Linux. If you want to build a manylinux wheel locally, see `<repo_root>/travis/build_manylinux.sh` to see how our continuous deployment pipeline does it. The script starts up a manylinux Docker container for the desired CPU architecture. Inside the container, the script builds ICU, the iKnow engine, and the Python interface.
