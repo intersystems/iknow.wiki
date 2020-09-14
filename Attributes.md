@@ -30,16 +30,17 @@ Sentiment expresses a person's subjective feeling about someone or something whi
 
 Sentiment marker terms are highly dependent on the kind of texts being analysed. For example, in a customer satisfaction survey context, the following terms might be flagged with a sentiment attribute:
 
-- The words "avoid", "terrible", "difficult", "hated" convey a negative sentiment.
-- The words "attractive", "beautiful", "great", "loved" convey a positive sentiment.
+- The words "disgust", "terrible", "unhappy", "worried" convey a negative sentiment.
+- The words "awesome", "beautiful", "good", "enjoyed" convey a positive sentiment.
 
-Because sentiment terms are typically highly specific to the subject area of the source texts, iKnow language models currently do not include any sentiment marker terms by default. You can flag individual words as marker terms having a positive sentiment or a negative sentiment attribute through a [[User Dictionary]], in the same way as described in the section on Negation. 
+Because sentiment terms are typically highly specific to the subject area of the source texts, most iKnow language models currently do not include any sentiment marker terms by default. You can flag individual words as marker terms having a positive sentiment or a negative sentiment attribute through a [[User Dictionary]], in the same way as described in the section on Negation. 
+However, the English language model does contain a limited set of built-in markers of different grammatical categories to illustrate sentiment attribute spans. To find out which words are defined as markers, look in lexreps.csv for ENPosSentiment and ENNegSentiment. To switch off this default sentiment detection, activate rule 2546 and remove "+ENPosSentiment" from rules 2561, 2562 and 2563 in rules.csv. Then rebuild the English language model.
 
-For example, if "hated" is specified as having a negative sentiment attribute, and "amazing" is specified as having a positive sentiment attribute, when iKnow applies them to the sentence:
+For example, "liked" is specified as having a positive sentiment attribute, and "awful" is specified as having a negative sentiment attribute. This is the result when iKnow applies them to the sentence:
 
-> **\[**_**I**_ <u>hated</u> the **rain** <u>outside</u> **\]**, <u>but</u> the **\[running shoes** <u>were amazing</u> **\]**.
+> **\[**_**I**_ <u>liked</u> the **shape** **\]**, <u>but</u> the **\[flashy colours** <u>were</u> **awful** **\]**.
 
-Negative sentiment would affect "rain" and positive sentiment would affect "running shoes".
+Positive sentiment would affect "shape" and negative sentiment would affect "flashy colours".
 
 Sentiment attributes are supported for all languages except for Japanese. 
 
@@ -55,8 +56,8 @@ Time, Duration and Frequency exist as three separate attributes. However, only t
 Extra markers for Time, Frequency and Duration, and extra units for Measurements can be added through a [[User Dictionary]].
 
 ### Certainty
-Detection of Certainty markers and their span is under development. The implementation will resemble that of Negation detection.
+Detection of Certainty markers and their span is available in the English language model. The implementation resembles that of Negation detection.
 > The **\[CERTAINTY: patient** <u>will probably recover within</u> **5 days\]**, <u>but</u> _his_ **medication** <u>has to be continued until</u> the **end** <u>of</u> the **month**.
 
-Like for the other attributes, it will be possible to define customer-specific markers in a [[User Dictionary]].
+Like for the other attributes, it will be possible to define customer-specific markers in a [[User Dictionary]] in the future.
 
