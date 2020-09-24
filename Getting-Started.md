@@ -32,6 +32,11 @@ The easiest way to see for yourself what iKnow does with text is by giving it a 
 
 If you are looking for another programming language or interface, check out the other [[APIs]]. For more on the Python interface, read on!
 
+# Demos
+
+The repository contains a [[handful of code samples and demos|/intersystems/iknow/tree/master/demos]] that are also a convenient starting point for those who want to get going with the iKnow engine. See the corresponding folder's `README.md` file for more details.
+
+
 # The Python Interface
 
 The `iknowpy` wrapper module provides a Python interface to the iKnow engine. It defines the class `iKnowEngine` and its main method, `iKnowEngine.index()`. 
