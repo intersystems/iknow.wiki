@@ -34,7 +34,7 @@ If you are looking for another programming language or interface, check out the 
 
 # Demos
 
-The repository contains a [[handful of code samples and demos|/intersystems/iknow/tree/master/demos]] that are also a convenient starting point for those who want to get going with the iKnow engine. See the corresponding folder's `README.md` file for more details.
+The repository contains a [[handful of code samples and demos|http://github.com/intersystems/iknow/tree/master/demos]] that are also a convenient starting point for those who want to get going with the iKnow engine. See the corresponding folder's `README.md` file for more details.
 
 
 # The Python Interface
