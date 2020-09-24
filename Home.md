@@ -12,7 +12,7 @@ Perhaps you already have your mind set on a particular problem that needs ML tac
 
 ## I'm a Software Engineer
 
-If you're looking for the right mechanism to build iKnow into your Intelligent Applications (such as [[these|Related-Work]]), take a look at the [[code|Source-Code]] and [[build process]] before checking which [[API|APIs]] works best for your app. The [[Getting Started]] page is also there for you!
+If you're looking for the right mechanism to build iKnow into your Intelligent Applications (such as [[these|Related-Work]]), take a look at the [[code|Source-Code]] and [[build process]] before checking which [[API|APIs]] works best for your app. The [[Getting Started]] page and its demos section are also there for you!
 
 ## I was born to Contribute
 
