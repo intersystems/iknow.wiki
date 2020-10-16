@@ -3,8 +3,10 @@ The user dictionary is supported as of version 1.0.
 Via the user dictionary you will be able to
 * influence the sentence boundary detection by defining abbreviations and sentence-ending strings
 
-`user_dictionary = iknowpy.UserDictionary()
-user_dictionary.add_sent_end_condition("Fr.", False)`
+`
+user_dictionary = iknowpy.UserDictionary()\n
+user_dictionary.add_sent_end_condition("Fr.", False)
+`
 
 ***
 
