@@ -1,3 +1,6 @@
-Not much here yet, but coming up!
+[C++ Unit Tests](https://github.com/intersystems/iknow/blob/master/modules/enginetest/iKnowUnitTests.cpp)
 
-If it reassures you: we had (and still have) tons of unit tests at InterSystems that we keep running when picking up changes from this public repo, but those tests are built on embedded (database) interfaces that aren't public, so we couldn't really add them here.
+In a good development tradition, we add unit tests for every Issue that has been fixed, and as a basis for new developments. Running the basic iKnowEngineTest program will call all available tests, in case of a failure, the program will halt and show the reason for failure.
+If rebuilding is needed, it is good practice to always run the iKnowEngineText program, as it also covers all languages.
+
+Recently added are a test on the Normalizer method (test6) and the User Dictionary methods (test5)
