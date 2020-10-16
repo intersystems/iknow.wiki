@@ -29,7 +29,7 @@ Via the user dictionary you will be able to
 * define Sentiment markers
  ```Python
     user_dictionary.add_positive_sentiment("great")  # mark as a positive sentiment
-    user_dictionary.add_negative_sentiment("awfull")  # mark w/o as a negative sentiment
+    user_dictionary.add_negative_sentiment("awfull")  # mark as a negative sentiment
  ```
 
 * define Time markers
