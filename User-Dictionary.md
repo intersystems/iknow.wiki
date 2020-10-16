@@ -43,11 +43,12 @@ Via the user dictionary you will be able to
     user_dictionary.add_number("magic number")   # mark as a number
  ```
 
+User dictionary labels are assigned before lexrep lookup, and override the lexrep.csv labels. However, the language rules need to pick up the UD labels to make them effective. If the language model does not support a specific label, it will not be taken into account. For an overview of the current state of UD label support, see following table.
+
+![User Dictionary support per language.](https://github.com/intersystems/iknow/blob/master/UD_support.png)
 
 
-
-
-
+For some extra information on sentiment analysis, see this very interesting IRIS article 👍 
 
 
 [Sentiment markers in IRIS](https://community.intersystems.com/post/iknow-feature-overview-sentiment-analysis)
