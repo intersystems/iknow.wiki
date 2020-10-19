@@ -1,6 +1,15 @@
+### The User Dictionary currently serves 2 purposes : suppress or force sentence end conditions, and provide extra semantic information.
+* Sentence End condition : iKnow uses simple heuristics to detect sentence endings. A list of generic acronyms ([English acronyms](https://github.com/intersystems/iknow/blob/master/language_models/en/acro.csv)) is part of the language model to prevent unnatural sentence splitting. For finer user control, specific terms can be added to the user dictionary.
+* User defined semantics
+iKnow tags lexreps using labels ([English labels](https://github.com/intersystems/iknow/blob/master/language_models/en/labels.csv)). Next to these language specific labels, a vast set of language independent labels are used, a subset of these are User Dictionary (UD*) labels. These can be used to assign extra user defined semantics. User dictionary labels are assigned before lexrep lookup, and override the ([English lexreps](https://github.com/intersystems/iknow/blob/master/language_models/en/lexreps.csv)) labels. However, the language rules need to pick up the UD labels to make them effective. If the language model does not support a specific label, it will not be taken into account. For an overview of the current state of UD label support, see following table.
+
+![User Dictionary support per language.](https://github.com/intersystems/iknow/blob/master/UD_support.png)
+
+
 The user dictionary is supported as of version 1.0.
 
-Via the user dictionary you will be able to
+Both functions have a corresponding method :
+
 * influence the sentence boundary detection by defining abbreviations and sentence-ending strings
 
  ```Python
@@ -13,6 +22,14 @@ Via the user dictionary you will be able to
     # Normally 'Fr.' would split the sentence, but due to the 'False' parameter of method 'add_sent_end_condition()', this remains one sentence.
    ```
 
+* Use a user dictionary label to tag a specific term
+
+ ```Python
+    user_dictionary = iknowpy.UserDictionary()
+    ret = user_dictionary.add_label("some text", "UDUnit")  # "some text" will be labeled "UDUnit", before lexrep lookup
+ ```
+
+To ease the use of manual labeling, all available user labels have their corresponding shortcut version, making code more readable and preventing typo's in label names : 
 
 * enforce words or sequences of words to get a specified role (Concept - Relation - PathRelevant - NonRelevant)
  ```Python
@@ -42,11 +59,6 @@ Via the user dictionary you will be able to
     user_dictionary.add_unit("Hg")               # mark as a unit
     user_dictionary.add_number("magic number")   # mark as a number
  ```
-
-User dictionary labels are assigned before lexrep lookup, and override the lexrep.csv labels. However, the language rules need to pick up the UD labels to make them effective. If the language model does not support a specific label, it will not be taken into account. For an overview of the current state of UD label support, see following table.
-
-![User Dictionary support per language.](https://github.com/intersystems/iknow/blob/master/UD_support.png)
-
 
 For some extra information on sentiment analysis, see this very interesting IRIS article 👍 
 
