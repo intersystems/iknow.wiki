@@ -60,6 +60,38 @@ To ease the use of manual labeling, all available user labels have their corresp
     user_dictionary.add_number("magic number")   # mark as a number
  ```
 
+A complete working scenario : 
+ ```Python
+engine = iknowpy.iKnowEngine() # the iknow engine object
+user_dictionary = iknowpy.UserDictionary() # the user dictionary object
+ret = user_dictionary.add_label("some text", "UDUnit") # add label UDUnit
+user_dictionary.add_sent_end_condition("Fr.", False) # suppress 'Fr.' as sentence end
+
+user_dictionary.add_concept("one concept")       # short version, adds UDConcept
+user_dictionary.add_relation("one relation")     # adds UDRelation
+user_dictionary.add_non_relevant("crap")         # adds UDNonRelevant
+user_dictionary.add_negation("w/o")              # adds UDNegation
+user_dictionary.add_positive_sentiment("great")  # adds UDPositiveSentiment
+user_dictionary.add_negative_sentiment("awfull") # adds UDNegativeSentiment
+user_dictionary.add_unit("Hg")                   # adds UDUnit
+user_dictionary.add_number("magic number")       # adds UDNumber
+user_dictionary.add_time("future")               # adds UDTime
+
+ret = engine.load_user_dictionary(user_dictionary)  # load user dictionary into the engine, this will activate the dictionary
+engine.index("some text Fr. w/o one concept and crap one relation that's great and awfull, magic number 3 Hg from future", "en", True) # index the text and do generate Traces for inspection
+for trace in engine.m_traces:
+    key, value = trace.split(':', 1)[0],trace.split(':', 1)[1]
+    if (key=='UserDictionaryMatch'):  #  User Dictionary match is traced
+        print(value)
+
+engine.unload_user_dictionary()  # unload user dictionary, this will deactivate the dictionary
+engine.index("some text Fr. w/o one concept and crap one relation that's great and awfull, magic number 3 Hg from future", "en", True) # index the text again and generate Traces
+for trace in engine.m_traces:
+    key, value = trace.split(':', 1)[0],trace.split(':', 1)[1]
+    if (key=='LexrepIdentified'):  #  No User Dictionary match anymore
+        print(value)
+ ```
+
 For some extra information on sentiment analysis, see this very interesting IRIS article 👍 
 
 
