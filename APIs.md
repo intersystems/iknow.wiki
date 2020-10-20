@@ -22,7 +22,7 @@ After indexing all data is stored in `iknowdata::Text_Source m_index`. "iknowdat
 - `iknowdata::Sentence::Path` : represents a path in a sentence.
 - `iknowdata::struct Text_Source` : represents the whole text after indexing.
 
-`enginetest.cpp` ([source](https://github.com/intersystems/iknow/blob/master/modules/enginetest/enginetest.cpp)) has a demo function ([a short demo](https://github.com/intersystems/iknow/blob/master/modules/enginetest/enginetest.cpp#L140)) that explains every step from indexing to retrieving the results. See also the wiki section on our [[source code]]
+`enginetest.cpp` ([source](https://github.com/intersystems/iknow/blob/master/modules/enginetest/enginetest.cpp)) has a demo function ([a short demo](https://github.com/intersystems/iknow/blob/master/modules/enginetest/enginetest.cpp#L140)) that explains every step from indexing to retrieving the results.
 
 ⚠️ The main `iKnowEngine::index()` method currently has 2 limitations : it only works synchronously and single threaded. A mutex is used to synchronize threads internally, no protection is needed from the side of the client.
 
