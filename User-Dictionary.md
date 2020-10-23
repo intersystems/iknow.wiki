@@ -1,8 +1,7 @@
 The User Dictionary currently serves 2 purposes : suppress or force sentence end conditions, and provide extra semantic information.
 
 * Sentence End condition : iKnow uses simple heuristics to detect sentence endings. A list of generic acronyms ([English acronyms](https://github.com/intersystems/iknow/blob/master/language_models/en/acro.csv)) is part of the language model to prevent unnatural sentence splitting. For finer user control, specific terms can be added to the user dictionary.
-* User defined semantics
-iKnow tags lexreps using labels ([English labels](https://github.com/intersystems/iknow/blob/master/language_models/en/labels.csv)). Next to these language specific labels, a vast set of language independent labels are used, a subset of these are User Dictionary (UD*) labels. These can be used to assign extra user defined semantics. User dictionary labels are assigned before lexrep lookup, and override the ([English lexreps](https://github.com/intersystems/iknow/blob/master/language_models/en/lexreps.csv)) labels. However, the language rules need to pick up the UD labels to make them effective. If the language model does not support a specific label, it will not be taken into account. For an overview of the current state of UD label support, see the following table:
+* User defined semantics : iKnow tags lexreps using labels ([English labels](https://github.com/intersystems/iknow/blob/master/language_models/en/labels.csv)). Next to these language specific labels, a vast set of language independent labels are used, a subset of these are User Dictionary (UD*) labels. These can be used to assign extra user defined semantics. User dictionary labels are assigned before lexrep lookup, and override the lexrep ([English lexreps](https://github.com/intersystems/iknow/blob/master/language_models/en/lexreps.csv)) labels. **Beware:** the language rules [(English rules)](https://github.com/intersystems/iknow/blob/master/language_models/en/rules.csv) need to pick up the UD labels to make them effective. If the language model does not support a specific label, it will not be taken into account. For an overview of the current state of UD label support, see the following table:
 
 |Label|en|cs|de|es|fr|ja|nl|pt|ru|sv|uk|
 |-|-|-|-|-|-|-|-|-|-|-|-|
@@ -103,6 +102,11 @@ for trace in engine.m_traces:
     if (key=='LexrepIdentified'):  #  No User Dictionary match anymore
         print(value)
  ```
+A few remarks : 
+* `engine.load_user_dictionary(user_dictionary)` loads and activates 'user_dictionary'. If a previous dictionary is active, it will be unloaded.
+* `engine.unload_user_dictionary()` unloads the active user dictionary.
+* `user_dictionary.clear()` you can reuse an user_dictionary object by calling it's 'clear()' method.
+* `user_dictionary.add_label("some text", "UDUnit")` if the labelname does not exist, this will throw an exception. Prefer the short method versions.
 
 For some extra information on sentiment analysis, see this interesting article on the IRIS-embedded version [Sentiment markers in IRIS](https://community.intersystems.com/post/iknow-feature-overview-sentiment-analysis)
 
