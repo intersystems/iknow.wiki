@@ -1,4 +1,4 @@
-### The User Dictionary has it's own class definition, see [udct example](https://github.com/intersystems/iknow/blob/master/modules/enginetest/iKnowUnitTests.cpp#L55) for a working demonstration.
+### The User Dictionary has it's own [class definition](https://github.com/intersystems/iknow/blob/master/modules/engine/src/engine.h#L170), see [udct example](https://github.com/intersystems/iknow/blob/master/modules/enginetest/iKnowUnitTests.cpp#L55) for a working demonstration.
 The current implementation allows for forcing or suppressing a sentence end condition, and semantic tagging of lexical representations that are not part of the language model.
 
 ```C++
