@@ -28,7 +28,7 @@ Both functions have a corresponding method :
     engine = iknowpy.iKnowEngine()
     user_dictionary = iknowpy.UserDictionary()
     user_dictionary.add_sent_end_condition("Fr.", False)   # suppress 'Fr.' as a sentence terminator.
-    ret = engine.load_user_dictionary(user_dictionary)
+    engine.load_user_dictionary(user_dictionary)
     engine.index("some text Fr. and following.", "en")
 
     # Normally 'Fr.' would split the sentence, but due to the 'False' parameter of method 'add_sent_end_condition()', this remains one sentence.
@@ -38,7 +38,7 @@ Both functions have a corresponding method :
 
  ```Python
     user_dictionary = iknowpy.UserDictionary()
-    ret = user_dictionary.add_label("some text", "UDUnit")  # "some text" will be labeled "UDUnit", before lexrep lookup
+    user_dictionary.add_label("some text", "UDUnit")  # "some text" will be labeled "UDUnit", before lexrep lookup
  ```
 
 To ease the use of manual labeling, all available user labels have their corresponding shortcut version, making code more readable and preventing typo's in label names : 
@@ -76,7 +76,7 @@ A complete working scenario :
  ```Python
 engine = iknowpy.iKnowEngine() # the iknow engine object
 user_dictionary = iknowpy.UserDictionary() # the user dictionary object
-ret = user_dictionary.add_label("some text", "UDUnit") # add label UDUnit
+user_dictionary.add_label("some text", "UDUnit") # add label UDUnit
 user_dictionary.add_sent_end_condition("Fr.", False) # suppress 'Fr.' as sentence end
 
 user_dictionary.add_concept("one concept")       # short version, adds UDConcept
@@ -89,7 +89,7 @@ user_dictionary.add_unit("Hg")                   # adds UDUnit
 user_dictionary.add_number("magic number")       # adds UDNumber
 user_dictionary.add_time("future")               # adds UDTime
 
-ret = engine.load_user_dictionary(user_dictionary)  # load user dictionary into the engine, this will activate the dictionary
+engine.load_user_dictionary(user_dictionary)  # load user dictionary into the engine, this will activate the dictionary
 engine.index("some text Fr. w/o one concept and crap one relation that's great and awfull, magic number 3 Hg from future", "en", True) # index the text and do generate Traces for inspection
 for trace in engine.m_traces:
     key, value = trace.split(':', 1)[0],trace.split(':', 1)[1]
