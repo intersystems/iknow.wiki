@@ -1,3 +1,6 @@
+### The User Dictionary has it's own class definition, see [udct example](https://github.com/intersystems/iknow/blob/master/modules/enginetest/iKnowUnitTests.cpp#L55) for a working demonstration.
+The current implementation allows for forcing or suppressing a sentence end condition, and semantic tagging of lexical representations that are not part of the language model.
+
 ```C++
 class IKNOW_API UserDictionary
 {
@@ -30,3 +33,24 @@ public:
 	void addPositiveSentimentTerm(const std::string& literal); // tag literal as a positive sentiment
 	void addNegativeSentimentTerm(const std::string& literal); // tag literal as a negative sentiment
 ```
+
+The iKnow engine has 2 methods to handle a user dictionary : 
+
+```C++
+class IKNOW_API iKnowEngine
+{
+public:
+	enum errcodes {
+		iknow_language_not_supported = -1, // unsupported language
+		iknow_unknown_label = -2	// udct addLabel : label does not exist
+	};
+
+	// User dictionary methods :
+	//     loadUserDictionary : will load *and* activate the user dictionary object, if a previously one is active, it will be unloaded and deactivated, will throw an exception if the udct object cannot be loaded.
+	//     unloadUserDictionary : will unload and deactivate the active user dictionary.
+	void loadUserDictionary(UserDictionary& udct);
+	void unloadUserDictionary(void);
+```
+
+The iKnow indexer engine handles only one user dictionary, to load **and** activate use `loadUserDictionary()`, to deactivate use `unloadUserDictionary()`. If a dictionary is loaded, calling `loadUserDictionary()` will unload the previous one, and load the new one.  
+You can reuse an existing user dictionary object by calling it's `clear()` method.
