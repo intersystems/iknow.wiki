@@ -4,7 +4,6 @@ This page provides additional detail on the tasks and artefacts involved with bu
 - [[The C++ Source Code|Build-Process#the-c-source-code]]
   - [[Building on Windows|Build-Process#building-on-windows]]
   - [[Building on Linux|Build-Process#building-on-linux]]
-  - [[Building in Docker|Build-Process#building-in-docker]]
 - [[The Python Interface|Build-Process#the-python-interface]]
 
 
@@ -109,47 +108,6 @@ The iKnow indexing demo program will index one sentence for each of the 11 langu
    ```Shell
    make all
    ```
-
-
-## Building in Docker
-
-While primarily useful for build-testing convenience, we're also providing a `Dockerfile` that stuffs the code in a clean container with the required ICU libraries. If your Linux / Unix build doesn't seem to work, perhaps a quick look at this Dockerfile will help nail down where trouble starts.
-
-### Step 1: Building the container
-
-1. Optionally open the ```Dockerfile``` to change the ICU library version to use
-  
-2. Use the ```docker build``` command to package things up:
-
-  ```Shell
-  docker build --tag iknow .
-  ```
-   This will automatically download the ICU library of your choice and register its path for onward building.
-
-### Step 2: Building the iKnow modules
-
-1. Start and step into the container using ```docker run```:
-
-```Shell
-docker run --rm -it iknow
-```
-   The ```--rm``` flag will make sure the container gets dropped after you're done exploring.
-
-2. Inside the container, use ```make all``` to kick off the build.
-
-```Shell
-cd /usr/src/iknow
-make all
-```
-
-### Step 3: Testing iKnow
-
-3. ```make test``` will build and run the testprogram ("iknowenginetest"). You will find the testprogram in /usr/src/iknow/kit/lnxubuntux64/release/bin
-
-```Shell
-cd /usr/src/iknow
-make test
-```
 
 
 # The Python Interface
