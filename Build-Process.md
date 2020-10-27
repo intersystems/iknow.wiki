@@ -121,6 +121,8 @@ pip install --index-url https://test.pypi.org/simple/ -U iknowpy
 
 **Note:** If you are pushing multiple commits at once, the edit to `version.py` must occur in the final commit to trigger automatic deployment.
 
+If deployment fails for some reason when you bump the version number in `version.py` and you don't want to bump the version number a second time to try deploying again, you can instead trigger deployment manually at https://travis-ci.com/github/intersystems/iknow. On the right side of this page, click `More options > Trigger build`. In the `CUSTOM CONFIG` field, enter the text `before_script: export FORCE_DEPLOY=1`. Then click `Trigger custom build`.
+
 If you want to build the Python interface locally, read on. The following directions refer to the commands ```pip``` and ```python```. On some platforms, these commands use Python 2 by default, in which case you should execute ```pip3``` and ```python3``` instead to ensure that you are using Python 3.
 
 ## Step 1: Build the iKnow engine
