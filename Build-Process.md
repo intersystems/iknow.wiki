@@ -152,9 +152,9 @@ python setup.py install
 
 ## Step 4: Testing the iknowpy module
 
-The scripts at `<repo_root>/modules/iknowpy/tests/` provide example of how to use `iknowpy`. Run the scripts to call a few iKnow functions from Python and print their results. See [[Getting Started|Getting-Started]] for more on the various entry points.
+The scripts at https://github.com/intersystems/iknow/tree/master/modules/iknowpy/tests provide example of how to use `iknowpy`. Run the scripts to call a few iKnow functions from Python and print their results. See [[Getting Started|Getting-Started]] for more on the various entry points.
 
-:warning: If you are testing `iknowpy` via the Python interactive console, do not do so in the `<repo_root>/modules/iknowpy` working directory. Because of how Python resolves module names, importing `iknowpy` will cause Python to try importing the source package `<repo_root>/modules/iknowpy/iknowpy` instead of the installed package, resulting in an import error.
+:warning: If you are testing `iknowpy` via the Python interactive console, do not do so in the `<repo_root>/modules/iknowpy` working directory. Because of how Python resolves module names, importing `iknowpy` will cause Python to try importing the source package `<repo_root>/modules/iknowpy/iknowpy` instead of the installed package, potentially resulting in an import error.
 
 ## Step 5: (Optional) Building a Wheel
 
