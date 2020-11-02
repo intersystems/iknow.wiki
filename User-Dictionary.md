@@ -108,5 +108,44 @@ A few remarks :
 * `user_dictionary.clear()` you can reuse an user_dictionary object by calling it's 'clear()' method.
 * `user_dictionary.add_label("some text", "UDUnit")` if the labelname does not exist, this will throw an exception. Prefer the short method versions.
 
+# Adding all labels in one go : the add_all() method : 
+Since version 1.0.1 all labels can be added at once, calling the add_all() method. [labels.py](https://github.com/intersystems/iknow/blob/master/modules/iknowpy/iknowpy/labels.py) has a collection of supported labels. For sentence end conditions, 2 special labels have been created : SENTENCE_END and SENTENCE_NO_END, they translate internally to the .add_sent_end_condition() method.
+
+ ```Python
+udct_entries = [ 
+    { 'literal': "some text", 'label':"UDConcept;UDUnit" },
+    { 'literal': "Fr.", 'label':iknowpy.Labels.SENTENCE_NO_END },
+    { 'literal': "one concept", 'label':iknowpy.Labels.CONCEPT },
+    { 'literal': "one relation", 'label':iknowpy.Labels.RELATION },
+    { 'literal': "crap", 'label':iknowpy.Labels.NONRELEVANT },
+    { 'literal': "w/o", 'label':iknowpy.Labels.NEGATION },
+    { 'literal': "great", 'label':iknowpy.Labels.POS_SENTIMENT },
+    { 'literal': "awfull", 'label':iknowpy.Labels.NEG_SENTIMENT },
+    { 'literal': "Hg", 'label':iknowpy.Labels.UNIT },
+    { 'literal': "magic number", 'label':iknowpy.Labels.NUMBER },
+    { 'literal': "future", 'label':iknowpy.Labels.TIME }
+    ]
+
+#
+# test with add_labels
+#
+user_dictionary = iknowpy.UserDictionary() # the user dictionary object
+user_dictionary.add_all(udct_entries)
+if len(user_dictionary.entries) != 11:
+    print("ERROR: UD not fully loaded!")
+
+engine.load_user_dictionary(user_dictionary)
+engine.index(text, "en") # index text
+ ```
+If you pass a label list to the user dictionary constructor, the .add_all() method is called automatically, this enables loading all labels while constructing and loading the dictionary, see following example, one line of code will load all data.
+
+ ```Python
+#
+# the shorted way : with user dictionary constructor
+#
+engine.load_user_dictionary(iknowpy.UserDictionary(udct_entries))
+engine.index(text, "en") # index text
+ ```
+
 For some extra information on sentiment analysis, see this interesting article on the IRIS-embedded version [Sentiment markers in IRIS](https://community.intersystems.com/post/iknow-feature-overview-sentiment-analysis)
 
