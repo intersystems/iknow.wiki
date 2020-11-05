@@ -139,6 +139,12 @@ Build the iKnow engine following the above directions. If you are on Windows, ch
    pip install -U cython setuptools wheel
    ```
 
+   On Windows, you also need `pefile` and `machomachomangler`.
+
+   ```Shell
+   pip install -U pefile machomachomangler
+   ```
+
 3. If you are on Mac OS, ensure that the `otool` and `install_name_path` command-line tools are present. They should be available if you have XCode installed with command-line developer tools.
    If you are on Linux, ensure that the `patchelf` tool is present and has version ≥0.9. You can install it using the package manager on your machine, or you can build it from source at https://github.com/NixOS/patchelf/releases.
 
