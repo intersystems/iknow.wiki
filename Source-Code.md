@@ -3,6 +3,7 @@ The C++ source code is organized in a set of "modules", each in their own folder
 - aho
 - ali
 - base
+- compiler
 - core
 - engine
 - enginetest
@@ -20,6 +21,10 @@ Automatic Language Identification (ali) is part of our IRIS NLP functionality, i
 ### base
 
 This contains 3 generic modules : `IkStringAlg.cpp` (functionality for our "String" type), `IkStringEncoding.cpp` (interface to ICU, basically for utf8 `std::string` to UCS2 "String" conversions), and a pool allocator for performance.
+
+### compiler
+
+A language model compiler is part of the iKnow toolkit, here are the sources. The tool uses the iKnow engine, but is not part of it.
 
 ### core 
 
@@ -51,6 +56,6 @@ This represents the abstraction of a [[language model|Language+Models]], that is
 
 # Project files
 
-For Visual Studio 2019 users, 2 files in the modules folder are most important : `iKnowEngineTest.sln` is the solution file, that will build all modules (28 .dll files and 1 executable). `Dependencies.props` is used by all project files for ICU reference, edit if necessary to correctly reflect your environment.
+For Visual Studio 2019 users, the solution file is `iKnowEngine.sln`, containing 28 dynamic libraries (*.dll) and 2 executables (*.exe) projects. `Dependencies.props` is used by all project files for ICU reference, edit if necessary to correctly reflect your environment.
 
 If the latter is set correctly, the solution will build all modules, and place all executable code in `.\kit\x64\(Debug|Release)\bin`. 
