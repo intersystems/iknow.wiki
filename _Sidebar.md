@@ -8,6 +8,7 @@
   - [[Files|Language model files]]
   - [[Guidelines|Language model guidelines]]
   - [[Language Development Tools|Language Development Tools]]
+  - [[Language Compiler|Language Compiler]]
 - [[Source Code]]
   - [[Build Process|Build-Process]]
   - [[Unit Tests]]
