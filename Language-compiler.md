@@ -34,3 +34,13 @@ It is important to understand the in- and output of this process. The input cons
   This is the place where, per language, AHO state machine data is written, this is **output**, also the result of the language compilation process, *do not edit*!
 
 The language compiler must be run from its `/bin` directory, and knows the input and output directories, so there is no need for any configuration. If you would like to change these, you'll have to edit the source code. After rebuilding a language model data, a new build of the language module itself is needed, since this binary data is hard coded for maximum speed.
+
+## Language update automation script
+
+
+For Visual Studio (Windows), a handy batch script is available : [lang_update.bat](https://github.com/intersystems/iknow/blob/master/modules/lang_update.bat)
+It will compile the language model, rebuild the engine, and run the Python setup. Then you can immediately test your changes. The file must be copied to the `<git>\iknow\kit\x64\Release\bin` directory. Open a Python command window and change your directory accordingly. Running the batch file without arguments will compile all languages, running with the language parameter will only compile the language : ```lang_update en``` This will recompile the English model.
+**Beware :** There is no (make) dependency check, running the command will recompile, even if nothing has changed !
+
+If the environment settings for Visual Studio are not set, `MSBuild` will fail to run, if that is the case, change the line to : 
+```"C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\MSBuild\Current\Bin\MSBuild" ..\..\..\..\modules\iKnowEngine.sln -p:Configuration="Release" -p:Platform="x64" -maxcpucount```
