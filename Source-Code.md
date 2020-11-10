@@ -56,6 +56,6 @@ This represents the abstraction of a [[language model|Language+Models]], that is
 
 # Project files
 
-For Visual Studio 2019 users, the solution file is `iKnowEngine.sln`, containing 28 dynamic libraries (*.dll) and 2 executables (*.exe) projects. `Dependencies.props` is used by all project files for ICU reference, edit if necessary to correctly reflect your environment.
+For Visual Studio 2019 users, the solution file is `iKnowEngine.sln`, containing 28 dynamic libraries (`*.dll`) and 2 executables (`*.exe`) projects. `Dependencies.props` is used by all project files for ICU reference, edit if necessary to correctly reflect your environment.
 
 If the latter is set correctly, the solution will build all modules, and place all executable code in `.\kit\x64\(Debug|Release)\bin`. 
