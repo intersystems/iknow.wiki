@@ -72,16 +72,14 @@ The iKnow indexing demo program will index one sentence for each of the 11 langu
 
 # The Python Interface
 
-We use [Travis CI](https://travis-ci.com/github/intersystems/iknow) to build `iknowpy` automatically and deploy it to [PyPI](https://pypi.org/project/iknowpy/) (the Python Package Index). To trigger a new build and deployment, simply increment the version in `<repo_root>/modules/iknowpy/iknowpy/version.py` in the master branch and push the associated commit.
+We use [GitHub Actions](https://github.com/intersystems/iknow/actions?query=workflow%3ACI) to build `iknowpy` automatically and deploy it to [PyPI](https://pypi.org/project/iknowpy/) (the Python Package Index). To trigger a new build and deployment, simply increment the version in `<repo_root>/modules/iknowpy/iknowpy/version.py` in the master branch and push the associated commit.
 
 To create a development release of `iknowpy` for testing purposes, you can instead edit the number in `version.py` so that it ends in `.devN`, where `N` is the development build number. Examples are `0.0.12.dev0` and `1.2.3.dev456`. When you push a change to `version.py` that contains a development build number, `iknowpy` is automatically built and deployed to [TestPyPI](https://test.pypi.org/project/iknowpy/), an index separate from PyPI. Once the deployment of the development build is complete, you can install it with pip.
 ```Shell
 pip install --index-url https://test.pypi.org/simple/ -U iknowpy
 ```
 
-**Note:** If you are pushing multiple commits at once, the edit to `version.py` must occur in the final commit to trigger automatic deployment.
-
-If deployment fails for some reason when you bump the version number in `version.py` and you don't want to bump the version number a second time to try deploying again, you can instead trigger deployment manually at https://travis-ci.com/github/intersystems/iknow. On the right side of this page, click `More options > Trigger build`. In the `CUSTOM CONFIG` field, enter the text `before_script: export FORCE_DEPLOY=1`. Then click `Trigger custom build`.
+**Note:** If you are pushing multiple commits at once, the edit to `version.py` must occur in the final commit to trigger automatic deployment. To avoid accidentally changing `version.py` without triggering deployment, it is recommended that you have a dedicated push that changes only `version.py` in the master branch.
 
 If you want to build the Python interface locally, read on. The following directions refer to the commands ```pip``` and ```python```. On some platforms, these commands use Python 2 by default, in which case you should execute ```pip3``` and ```python3``` instead to ensure that you are using Python 3.
 
@@ -120,7 +118,7 @@ python setup.py install
 
 The scripts at https://github.com/intersystems/iknow/tree/master/modules/iknowpy/tests provide example of how to use `iknowpy`. Run the scripts to call a few iKnow functions from Python and print their results. See [[Getting Started|Getting-Started]] for more on the various entry points.
 
-:warning: If you are testing `iknowpy` via the Python interactive console, do not do so in the `<repo_root>/modules/iknowpy` working directory. Because of how Python resolves module names, importing `iknowpy` will cause Python to try importing the source package `<repo_root>/modules/iknowpy/iknowpy` instead of the installed package, potentially resulting in an import error.
+:warning: If you are testing `iknowpy` via the Python interactive console, do not do so in the `<repo_root>/modules/iknowpy` working directory. Because of how Python resolves module names, importing `iknowpy` will cause Python to try importing the source package `<repo_root>/modules/iknowpy/iknowpy` instead of the installed package, resulting in an import error.
 
 ## Step 5: (Optional) Building a Wheel
 
@@ -157,4 +155,4 @@ In general, binaries built on one Linux distribution are not directly runnable o
 python setup.py bdist_wheel
 ```
 
-To build a wheel that is compatible with the vast majority of modern Linux distributions, you can use the [manylinux](https://github.com/pypa/manylinux) project, which is the standard way to distribute pre-built Python extension modules on Linux. If you want to build a manylinux wheel locally, see `<repo_root>/travis/build_manylinux.sh` to see how our continuous deployment pipeline does it. The script starts up a manylinux Docker container for the desired CPU architecture. Inside the container, the script builds ICU, the iKnow engine, and the Python interface.
+To build a wheel that is compatible with the vast majority of modern Linux distributions, you can use the [manylinux](https://github.com/pypa/manylinux) project, which is the standard way to distribute pre-built Python extension modules on Linux. If you want to build a manylinux wheel locally, see `<repo_root>/.github/workflows/build_manylinux.sh` to see how our continuous deployment pipeline does it. The script starts up a manylinux Docker container for the desired CPU architecture. Inside the container, the script builds ICU, the iKnow engine, and the Python interface.
