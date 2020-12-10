@@ -74,6 +74,8 @@ The iKnow indexing demo program will index one sentence for each of the 11 langu
 
 We use [GitHub Actions](https://github.com/intersystems/iknow/actions?query=workflow%3ACI) to build `iknowpy` automatically and deploy it to [PyPI](https://pypi.org/project/iknowpy/) (the Python Package Index). To trigger a new build and deployment, simply increment the version in `<repo_root>/modules/iknowpy/iknowpy/version.py` in the master branch and push the associated commit.
 
+Alternatively, you can go to https://github.com/intersystems/iknow/actions?query=workflow%3ACI, click the `Run workflow` button to the right, enter `1` into the text field, and click `Run workflow`. This deployment option is provided as a backup in case deployment failed when you incremented the version number, and you do not want to increment the version number a second time to trigger a second deployment run.
+
 To test the deployment tools and processes without affecting the real PyPI, you can instead edit the number in `version.py` so that it ends in `.devN`, where `N` is a development build number. Examples are `0.0.12.dev0` and `1.2.3.dev456`. When you push a change to `version.py` that contains a development build number, `iknowpy` is automatically built and deployed to [TestPyPI](https://test.pypi.org/project/iknowpy/), an index separate from PyPI. Once the deployment of the development build is complete, you can install it with pip.
 ```Shell
 pip install --index-url https://test.pypi.org/simple/ -U iknowpy
