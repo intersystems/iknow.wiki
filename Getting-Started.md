@@ -63,7 +63,7 @@ print(engine.m_traces)
 
 ## Availability
 
-To install a pre-built release of `iknowpy`, execute ```pip install iknowpy``` (```pip3 install iknowpy``` on some platforms). Installation via `pip` is supported for CPython 3.5 through CPython 3.9 on the following platforms.
+To install a pre-built release of `iknowpy`, execute ```pip install iknowpy``` (```pip3 install iknowpy``` on some platforms). Installation via `pip` is supported for CPython 3.6 through CPython 3.9 on the following platforms.
 - Windows for x86_64
 - Mac OS X 10.9 or higher for x86_64
 - Linux for x86_64 (pip ≥19.0 is required)
