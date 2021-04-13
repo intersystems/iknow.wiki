@@ -157,7 +157,7 @@ engine.index(text, "en") # index text
 
 For some extra information on sentiment analysis, see this interesting article on the IRIS-embedded version [Sentiment markers in IRIS](https://community.intersystems.com/post/iknow-feature-overview-sentiment-analysis)
 
-[#UDCertainty]
+# UDCertainty
 As of v1.0.11 a new udct-label: "UDCertainty" has been added. This new label is somewhat special, since it needs an extra parameter : the certainty level. You can specify it with a new user_dictionary method : 
 
  ```Python
