@@ -14,8 +14,10 @@ The User Dictionary currently serves 2 purposes : suppress or force sentence end
 |UDNumber|:heavy_check_mark:| | | | | | | | | | |
 |UDTime|:heavy_check_mark:| | | | | | | | | | |
 |UDUnit|:heavy_check_mark:| | | | | | | | | | |
+|UDCertainty|| | | | | | | | | | |
 
 The user dictionary is supported as of version 1.0.
+[UDCertainty](#UDCertainty) as of version 1.0.11. This new label is user defined semantics, but with an extra parameter : certainty level.
 
 ## Usage
 
@@ -69,6 +71,12 @@ To ease the use of manual labeling, all available user labels have their corresp
  ```Python
     user_dictionary.add_unit("Hg")               # mark as a unit
     user_dictionary.add_number("magic number")   # mark as a number
+ ```
+* define certainty levels
+ ```Python
+    user_dictionary.add_certainty_level("suggests",4)  # mark as a certainty with level 4
+    user_dictionary.add_certainty_level("maybe",2)  # mark as a certainty with level 2
+    user_dictionary.add_certainty_level("certain",9)  # mark as a certainty with level 9
  ```
 
 A complete working scenario : 
@@ -149,3 +157,23 @@ engine.index(text, "en") # index text
 
 For some extra information on sentiment analysis, see this interesting article on the IRIS-embedded version [Sentiment markers in IRIS](https://community.intersystems.com/post/iknow-feature-overview-sentiment-analysis)
 
+#UDCertainty
+As of v1.0.11 a new udct-label: "UDCertainty" has been added. This new label is somewhat special, since it needs an extra parameter : the certainty level. You can specify it with a new user_dictionary method : 
+
+ ```Python
+    engine = iknowpy.iKnowEngine() # the iknow engine object
+    user_dictionary = iknowpy.UserDictionary() # the user dictionary object
+    user_dictionary.add_certainty_level("suggests",4)  # mark as a certainty with level 4
+    user_dictionary.add_certainty_level("maybe",2)  # mark as a certainty with level 2
+    user_dictionary.add_certainty_level("certain",9)  # mark as a certainty with level 9
+    engine.load_user_dictionary(user_dictionary)  # load user dictionary into the engine, this will activate the dictionary
+    engine.index("he suggests that maybe we will be certain.", "en", True) # index the text and do generate Traces for inspection
+    for trace in engine.m_traces:
+        key, value = trace.split(':', 1)[0],trace.split(':', 1)[1]
+        if (key=='UserDictionaryMatch'):  #  User Dictionary match is traced
+            print(value)
+
+    engine.unload_user_dictionary()  # unload user dictionary, this will deactivate the dictionary
+ ```
+[udct file entry](https://github.com/intersystems/iknow/blob/master/modules/iknowpy/tests/definition_terms_v2c.dct#L84)
+[convert to method](https://github.com/intersystems/iknow/blob/master/modules/iknowpy/tests/udct.py#L94)
