@@ -17,7 +17,7 @@ The User Dictionary currently serves 2 purposes : suppress or force sentence end
 |UDCertainty|| | | | | | | | | | |
 
 The user dictionary is supported as of version 1.0.
-[UDCertainty](#UDCertainty) as of version 1.0.11. This new label is user defined semantics, but with an extra parameter : certainty level.
+[[UDCertainty|#UDCertainty]] as of version 1.0.11. This new label is user defined semantics, but with an extra parameter : certainty level.
 
 ## Usage
 
@@ -157,7 +157,7 @@ engine.index(text, "en") # index text
 
 For some extra information on sentiment analysis, see this interesting article on the IRIS-embedded version [Sentiment markers in IRIS](https://community.intersystems.com/post/iknow-feature-overview-sentiment-analysis)
 
-#UDCertainty
+[#UDCertainty]
 As of v1.0.11 a new udct-label: "UDCertainty" has been added. This new label is somewhat special, since it needs an extra parameter : the certainty level. You can specify it with a new user_dictionary method : 
 
  ```Python
@@ -175,5 +175,8 @@ As of v1.0.11 a new udct-label: "UDCertainty" has been added. This new label is 
 
     engine.unload_user_dictionary()  # unload user dictionary, this will deactivate the dictionary
  ```
-[udct file entry](https://github.com/intersystems/iknow/blob/master/modules/iknowpy/tests/definition_terms_v2c.dct#L84)
+UDCertainty Entry in dct-file
+[udct file entry](https://github.com/intersystems/iknow/blob/master/modules/iknowpy/tests/definition_terms_v2c.dct#L84)  
+
+Python code to convert it to user dictionary method
 [convert to method](https://github.com/intersystems/iknow/blob/master/modules/iknowpy/tests/udct.py#L94)
