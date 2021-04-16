@@ -14,7 +14,7 @@ The User Dictionary currently serves 2 purposes : suppress or force sentence end
 |UDNumber|:heavy_check_mark:| | | | | | | | | | |
 |UDTime|:heavy_check_mark:| | | | | | | | | | |
 |UDUnit|:heavy_check_mark:| | | | | | | | | | |
-|UDCertainty| | | | | | | | | | | |
+|UDCertainty|:heavy_check_mark:| | | | | | | | | | |
 
 The user dictionary is supported as of version 1.0.
 [UDCertainty](#UDCertainty) as of version 1.0.11. This new label is user defined semantics, but with an extra parameter : certainty level.
