@@ -21,19 +21,20 @@ The former is a User Dictionary label, the latter is the internal Certainty labe
 ### Rule input pattern : matching certainty level:
 The rule input pattern can express a lexrep metadata condition:
 ```
-(c<4) : certainty level lower than 4
-(c<=4) : certainty level lower or equal 4
-(c=4) : certainty level equals 4
-(c>=4) : certainty level greater or equal 4
-(c>4) : certainty level greather than 4
+UDCertainty(c<4)|+SCertainty : fires if first lexreps certainty level is lower than 4
+UDCertainty(c<=4)|+SCertainty : fires if first lexreps certainty level is lower or equal 4
+UDCertainty(c=4)|+SCertainty : fires if first lexreps certainty level equals 4
+UDCertainty(c>=4)|+SCertainty : fires if first lexreps certainty level is greater or equal 4
+UDCertainty(c>4)|+SCertainty : fires if first lexreps certainty level is greather than 4
 ```
 ### Rule output pattern : manipulating certainty level:
 ```
-(c-4) : subtract 4 from certainty level
-(c=4) : set certainty level to 4
-(c+4) : add 4 to certainty level
+SCertainty(c<5)|SCertainty(c>=5);*(c-4)|-SCertainty; : if rule fires, subtract 4 from certainty level of first lexrep
+SCertainty(c<5)|SCertainty(c>=5);*(c=4)|-SCertainty; : if rule fires, set certainty level to 4 of first lexrep
+SCertainty(c<5)|SCertainty(c>=5);*(c+4)|-SCertainty; : if rule fires, add 4 to certainty level of first lexrep
 ```
 If label "SCertainty" is assigned to a lexrep with no certainty level, it will get a '0' level. If the label is removed, the certainty level will also be removed.
+The limits of the certainty level are [0-9], if any addition/substraction operation exceeds these limits, the limits will be applied.
 ### Joining lexreps:
 When 2 lexreps are merged, the type of Join determines by default whether the level of the first or the second element is kept.
 ```
