@@ -1,1 +1,0 @@
-How to model certainty in iKnow.
