@@ -3,6 +3,7 @@
 - [[The iKnow Approach]]
   - [[Entities]]
   - [[Attributes]]
+    - [[Certainty|Certainty-Attribute]]
   - [[User Dictionary|User-Dictionary]]
 - [[Language Models|Language-Models]]
   - [[Files|Language model files]]
