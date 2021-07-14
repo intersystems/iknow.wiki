@@ -1,4 +1,4 @@
-3 attributes have been added for generic used, generating a sentence attribute, and corresponding Path expansion : 
+3 attributes have been added for generic use, generating a sentence attribute, and corresponding Path expansion : 
 
 The corresponding label definitions are as follows : 
 `
