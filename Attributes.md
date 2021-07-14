@@ -61,5 +61,5 @@ Detection of Certainty markers and their span is available in the English langua
 
 Like for the other attributes, it's possible to define customer-specific markers in a [[User Dictionary]].
 
-More information about how to model the Certainty attribute can be found on [this page](https://github.com/intersystems/iknow/wiki/Certainty-Attribute).
+More information about how to model this attribute can be found on [Certainty Attribute](https://github.com/intersystems/iknow/wiki/Certainty-Attribute).
 
