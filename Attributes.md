@@ -59,5 +59,5 @@ Extra markers for Time, Frequency and Duration, and extra units for Measurements
 Detection of Certainty markers and their span is available in the English language model. The implementation resembles that of Negation detection.
 > The **\[CERTAINTY: patient** <u>will probably recover within</u> **5 days\]**, <u>but</u> _his_ **medication** <u>has to be continued until</u> the **end** <u>of</u> the **month**.
 
-Like for the other attributes, it will be possible to define customer-specific markers in a [[User Dictionary]] in the future.
+Like for the other attributes, it's possible to define customer-specific markers in a [[User Dictionary]].
 
