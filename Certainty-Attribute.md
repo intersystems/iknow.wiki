@@ -4,8 +4,8 @@ The certainty attribute is special in the sense that it can have a certainty lev
 
 The level is assigned in the lexreps.csv file, in the meta-data field (second), and expressed with "c=", 'c' for certainty level. A few examples:
 ```
-;c=0;arguably;;ENAdv;ENAdvmandeg;SCertainty;**
-;c=9;absolutely;;ENAdv;ENAdvmandeg;SCertainty;**
+;c=0;arguably;;ENAdv;ENAdvmandeg;SCertainty;
+;c=9;absolutely;;ENAdv;ENAdvmandeg;SCertainty;
 ```
 The [[User Dictionary]] can be used to assign a certainty level to a lexrep:
 ```
@@ -21,11 +21,11 @@ The former is a User Dictionary label, the latter is the internal Certainty labe
 ### Rule input pattern : matching certainty level:
 The rule input pattern can express a lexrep metadata condition:
 ```
-UDCertainty(c<4)|+SCertainty : fires if first lexreps certainty level is lower than 4
-UDCertainty(c<=4)|+SCertainty : fires if first lexreps certainty level is lower or equals 4
-UDCertainty(c=4)|+SCertainty : fires if first lexreps certainty level equals 4
-UDCertainty(c>=4)|+SCertainty : fires if first lexreps certainty level is greater or equals 4
-UDCertainty(c>4)|+SCertainty : fires if first lexreps certainty level is greater than 4
+UDCertainty(c<4)|+SCertainty : fires if first lexrep's certainty level is lower than 4
+UDCertainty(c<=4)|+SCertainty : fires if first lexrep's certainty level is lower or equals 4
+UDCertainty(c=4)|+SCertainty : fires if first lexrep's certainty level equals 4
+UDCertainty(c>=4)|+SCertainty : fires if first lexrep's certainty level is greater or equals 4
+UDCertainty(c>4)|+SCertainty : fires if first lexrep's certainty level is greater than 4
 ```
 ### Rule output pattern : manipulating certainty level:
 ```
