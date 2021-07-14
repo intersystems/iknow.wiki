@@ -17,7 +17,9 @@ For some categories, their role depends on their use: an adverb that modifies a 
 Currently implemented attributes are Negation, Sentiment, Time (covering Time, Frequency and Duration), Measurement, Certainty and 3 Generic attributes. Not all attributes are supported in all languages.
 
 Overview:
+
 X: built-in
+
 UD: user dictionary support
 
 | Language | NEGATION | SENTIMENT         | TIME                | MEASUREMENT | CERTAINTY | GENERIC |
