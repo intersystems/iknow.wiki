@@ -1,5 +1,3 @@
-# How to model the new Certainty Attribute.
-
 The certainty attribute is special in the sense that it can have a certainty level, a value from '0' to '9', with the former expressing low certainty, the latter high certainty. That level, if any, is part of the certainty attribute data that is emitted by the iKnow engine.
 
 The level is assigned in the lexreps.csv file, in the meta-data field (second), and expressed with "c=", 'c' for certainty level. A few examples:
