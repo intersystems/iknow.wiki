@@ -1,7 +1,7 @@
 3 attributes have been added for generic use, generating a sentence attribute, and corresponding Path expansion : 
 
 The corresponding label definitions are as follows : 
-`
+``
 * ";;**SGeneric1**;typeAttribute;general attribute for generic use;0;;Entity(**Generic1**)"
 * ";;**SGeneric1Begin**;typeAttribute;to begin the generic attribute span;0;;Path(Begin,**Generic1**)"
 * ";;**SGeneric1Stop**;typeAttribute;to end the generic attribute span;0;;Path(End,**Generic1**)"
@@ -11,9 +11,9 @@ The corresponding label definitions are as follows :
 * ";;**SGeneric3**;typeAttribute;general attribute for generic use;0;;Entity(**Generic3**)"
 * ";;**SGeneric3Begin**;typeAttribute;to begin the generic attribute span;0;;Path(Begin,**Generic3**)"
 * ";;**SGeneric3Stop**;typeAttribute;to end the generic attribute span;0;;Path(End,**Generic3**)"
-`
+``
 
-These new labels are auto-generated, no need to define them, and the corresponding Phases are deducted from the use in Rules.csv, with "1,$" being the basis phases.
+These new labels are auto-generated, no need to define them. The corresponding Phases are automatically deducted from the use in Rules.csv, with "1,$" being the basic phases.
 
 3 corresponding User Dictionary labels are added
 
