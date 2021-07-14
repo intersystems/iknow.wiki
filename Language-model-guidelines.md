@@ -17,20 +17,22 @@ For some categories, their role depends on their use: an adverb that modifies a 
 Currently implemented attributes are Negation, Sentiment, Time (covering Time, Frequency and Duration), Measurement, Certainty and 3 Generic attributes. Not all attributes are supported in all languages.
 
 Overview:
+X: built-in
+UD: user dictionary support
 
 | Language | NEGATION | SENTIMENT         | TIME                | MEASUREMENT | CERTAINTY | GENERIC |
 |----------|----------|-------------------|---------------------|-------------|-----------|---------| 
-|English | built-in + UD | built-in + UD | 3 attributes: Time, Frequency, Duration + UD | built-in + UD | built-in + UD | built-in + UD |
-|Czech | built-in + UD | UD | built-in + UD | - | - | - |
-|Dutch | built-in + UD | UD | only vague time expressions | - | - | - |
-|French | built-in + UD | UD | - | - | - | - |
-|German | built-in + UD | UD | - | - | - | - |
+|English | X + UD | X + UD | 3 attributes: Time, Frequency, Duration + UD | X + UD | X + UD | X + UD |
+|Czech | X + UD | UD | X + UD | - | - | - |
+|Dutch | X + UD | UD | X (only vague time) + UD | - | - | - |
+|French | X + UD | UD | X (only vague time) + UD | - | - | - |
+|German | X + UD | UD | X (only vague time) + UD | - | - | - |
 |Japanese | only markers | - | 2 attributes: Time (includes Duration) and Frequency | - | - | - |
-|Portuguese | built-in + UD | UD | built-in + UD | - | - | - |
-|Russian | built-in + UD | UD | built-in + UD | - | - | - |
-|Spanish | built-in + UD| UD | - | - | - | - |
-|Swedish | built-in + UD | UD | only vague time expressions | - | - | - |
-|Ukrainian | built-in + UD | UD | built-in + UD | - | - | - |
+|Portuguese | X + UD | UD | X (only vague time) + UD | - | - | - |
+|Russian | X + UD | UD | X + UD | - | - | - |
+|Spanish | X + UD| UD | X (only vague time) + UD | - | - | - |
+|Swedish | X + UD | UD | X (only vague time) + UD | - | - | - |
+|Ukrainian | X + UD | UD | X + UD | - | - | - |
 
 
 ### Markers
