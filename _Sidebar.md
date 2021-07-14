@@ -4,7 +4,7 @@
   - [[Entities]]
   - [[Attributes]]
     - [[Modeling Certainty Attribute]]
-    - [[Modeling Generic Attribute]]
+    - [[Modeling Generic Attributes]]
   - [[User Dictionary|User-Dictionary]]
 - [[Language Models|Language-Models]]
   - [[Files|Language model files]]
