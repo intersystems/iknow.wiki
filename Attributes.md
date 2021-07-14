@@ -63,7 +63,7 @@ Like for the other attributes, it's possible to define customer-specific markers
 
 More information about how to model this attribute can be found on [Certainty Attribute](https://github.com/intersystems/iknow/wiki/Certainty-Attribute).
 
-### Generic attribute
+### Generic
 In the English language model 3 Generic attributes can be defined through the [User Dictionary](https://github.com/intersystems/iknow/wiki/User-Dictionary). The expansion of these attributes is based on the Sentiment expansion rules.
 > **\[GENERIC:**_**He** _<u>was diagnosed with<u> **\temporal arteritis]** <u>and treated with<u> **\systemic steroids**.
 
