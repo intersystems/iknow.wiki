@@ -18,19 +18,19 @@ Currently implemented attributes are Negation, Sentiment, Time (covering Time, F
 
 Overview:
 
-| Language | NEGATION | SENTIMENT         | TIME                | MEASUREMENT |
-|----------|----------|-------------------|---------------------|-------------| 
-|English | X | X | 3 attributes: Time, Frequency, Duration | X |
-|Czech | X | X | X | - |
-|Dutch | X | X | only vague time expressions | - |
-|French | X | X | - | - |
-|German | X | X | - | - |
-|Japanese | only markers | - | 2 attributes: Time (includes Duration) and Frequency | - |
-|Portuguese | X | X | X | - |
-|Russian | X | X | only vague time expressions | - |
-|Spanish | X | X | - | - |
-|Swedish | X | X | only vague time expressions | - |
-|Ukrainian | X | X | X | - |
+| Language | NEGATION | SENTIMENT         | TIME                | MEASUREMENT | CERTAINTY | GENERIC |
+|----------|----------|-------------------|---------------------|-------------|-----------|---------| 
+|English | X | X | 3 attributes: Time, Frequency, Duration | X | X | X |
+|Czech | X | X | X | - | - | - |
+|Dutch | X | X | only vague time expressions | - | - | - |
+|French | X | X | - | - | - | - |
+|German | X | X | - | - | - | - |
+|Japanese | only markers | - | 2 attributes: Time (includes Duration) and Frequency | - | - | - |
+|Portuguese | X | X | X | - | - | - |
+|Russian | X | X | only vague time expressions | - | - | - |
+|Spanish | X | X | - | - | - | - |
+|Swedish | X | X | only vague time expressions | - | - | - |
+|Ukrainian | X | X | X | - | - | - |
 
 
 ### Markers
