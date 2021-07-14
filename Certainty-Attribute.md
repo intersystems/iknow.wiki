@@ -22,10 +22,10 @@ The former is a User Dictionary label, the latter is the internal Certainty labe
 The rule input pattern can express a lexrep metadata condition:
 ```
 UDCertainty(c<4)|+SCertainty : fires if first lexreps certainty level is lower than 4
-UDCertainty(c<=4)|+SCertainty : fires if first lexreps certainty level is lower or equal 4
+UDCertainty(c<=4)|+SCertainty : fires if first lexreps certainty level is lower or equals 4
 UDCertainty(c=4)|+SCertainty : fires if first lexreps certainty level equals 4
-UDCertainty(c>=4)|+SCertainty : fires if first lexreps certainty level is greater or equal 4
-UDCertainty(c>4)|+SCertainty : fires if first lexreps certainty level is greather than 4
+UDCertainty(c>=4)|+SCertainty : fires if first lexreps certainty level is greater or equals 4
+UDCertainty(c>4)|+SCertainty : fires if first lexreps certainty level is greater than 4
 ```
 ### Rule output pattern : manipulating certainty level:
 ```
