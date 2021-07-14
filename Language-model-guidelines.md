@@ -19,6 +19,7 @@ Currently implemented attributes are Negation, Sentiment, Time (covering Time, F
 Overview:
 
 X: built-in
+
 UD: user dictionary support
 
 | Language | NEGATION | SENTIMENT         | TIME                | MEASUREMENT | CERTAINTY | GENERIC |
