@@ -34,7 +34,7 @@ SCertainty(c<5)|SCertainty(c>=5);*(c=4)|-SCertainty; : if rule fires, set certai
 SCertainty(c<5)|SCertainty(c>=5);*(c+4)|-SCertainty; : if rule fires, add 4 to certainty level of first lexrep
 ```
 If label "SCertainty" is assigned to a lexrep with no certainty level, it will get a '0' level. If the label is removed, the certainty level will also be removed.
-The limits of the certainty level are [0-9], if any addition/substraction operation exceeds these limits, the limits will be applied.
+The limits of the certainty level are [0-9], if any addition/subtraction operation exceeds these limits, the limits will be applied.
 ### Joining lexreps:
 When 2 lexreps are merged, the type of Join determines by default whether the level of the first or the second element is kept.
 ```
