@@ -48,6 +48,6 @@ The language models contain built-in markers for Negation and Time. The English 
 A general guideline for attributes is that iKnow - unlike certain other NLP tools - always includes the attribute marker in the 'scope' or 'span'. Whether the span includes other words that precede or follow the marker depends on the marker.
 * If the marker is or modifies a verb, its span will ideally include the subject and object immediately preceding and/or following the marker, e.g. \[NEGATION: _I_ <u>don't remember</u> _his_ **name**\].
 * If the marker is or modifies a noun, its span will mostly include the adjectives and prepositional phrases that belong to the noun, e.g. _They_ <u>provided</u> \[PositiveSentiment: **excellent detailed instructions** <u>on</u> the **routes**\].
-* If the marker is an independent pronoun, it doesn't get a span. However, we are planning to change this in the future in such a way that the marker expands to the related verb and object, e.g. \[NEGATION: _Nothing_\] <u>has changed</u> _recently_.
+* If the marker is an independent pronoun, the guideline has changed. Before, it didn't get a span. At the moment, in the English language model the marker expands to the related verb and object, e.g. \[NEGATION: _Nothing_ <u>has changed</u> _recently_/].
 
 Note that these are just general guidelines. Exceptions occur in all languages, depending on the attribute type and the actual marker.
