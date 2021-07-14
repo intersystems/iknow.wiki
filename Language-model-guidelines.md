@@ -24,12 +24,12 @@ UD: user dictionary support
 
 | Language | NEGATION | SENTIMENT         | TIME                | MEASUREMENT | CERTAINTY | GENERIC |
 |----------|----------|-------------------|---------------------|-------------|-----------|---------| 
-|English | X + UD | X + UD | 3 attributes: Time, Frequency, Duration + UD | X + UD | X + UD | X + UD |
+|English | X + UD | X + UD | X (Time, Frequency, Duration) + UD | X + UD | X + UD | X + UD |
 |Czech | X + UD | UD | X + UD | - | - | - |
 |Dutch | X + UD | UD | X (only vague time) + UD | - | - | - |
 |French | X + UD | UD | X (only vague time) + UD | - | - | - |
 |German | X + UD | UD | X (only vague time) + UD | - | - | - |
-|Japanese | only markers | - | 2 attributes: Time (includes Duration) and Frequency | - | - | - |
+|Japanese | only markers | - | X (Time (includes Duration) and Frequency) | - | - | - |
 |Portuguese | X + UD | UD | X (only vague time) + UD | - | - | - |
 |Russian | X + UD | UD | X + UD | - | - | - |
 |Spanish | X + UD| UD | X (only vague time) + UD | - | - | - |
