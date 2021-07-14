@@ -65,7 +65,7 @@ More information about how to model this attribute can be found on [[Certainty A
 
 ### Generic
 In the English language model 3 Generic attributes can be defined through the [[User Dictionary]], for semantic categories defined by the user. The expansion of these attributes is based on the Sentiment expansion rules. 
-An example with 'diagnosed' as user defined attribute:
+> An example with 'diagnosed' as user defined attribute:
 > **\[GENERIC:** _**He**_ <u>was diagnosed with</u> **temporal arteritis\]** <u>and treated with</u> **systemic steroids**.
 
 More information about how to model these attributes can be found on [[Generic Attribute]].
