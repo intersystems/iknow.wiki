@@ -7,7 +7,7 @@ The level is assigned in the lexreps.csv file, in the meta-data field (second), 
 ;c=0;arguably;;ENAdv;ENAdvmandeg;SCertainty;**
 ;c=9;absolutely;;ENAdv;ENAdvmandeg;SCertainty;**
 ```
-The User Dictionary can be used to assign a certainty level to a lexrep:
+The [[User Dictionary]] can be used to assign a certainty level to a lexrep:
 ```
 @suggests,UDCertainty,c=0
 ```
