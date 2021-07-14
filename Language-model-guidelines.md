@@ -20,17 +20,17 @@ Overview:
 
 | Language | NEGATION | SENTIMENT         | TIME                | MEASUREMENT | CERTAINTY | GENERIC |
 |----------|----------|-------------------|---------------------|-------------|-----------|---------| 
-|English | X + UD | X + UD | 3 attributes: Time, Frequency, Duration + UD | X + UD | X + UD | X + UD |
-|Czech | X + UD | UD | X + UD | - | - | - |
-|Dutch | X + UD | UD | only vague time expressions | - | - | - |
-|French | X + UD | UD | - | - | - | - |
-|German | X + UD | UD | - | - | - | - |
+|English | built-in + UD | built-in + UD | 3 attributes: Time, Frequency, Duration + UD | built-in + UD | built-in + UD | built-in + UD |
+|Czech | built-in + UD | UD | built-in + UD | - | - | - |
+|Dutch | built-in + UD | UD | only vague time expressions | - | - | - |
+|French | built-in + UD | UD | - | - | - | - |
+|German | built-in + UD | UD | - | - | - | - |
 |Japanese | only markers | - | 2 attributes: Time (includes Duration) and Frequency | - | - | - |
-|Portuguese | X + UD | UD | X + UD | - | - | - |
-|Russian | X + UD | UD | X + UD | - | - | - |
-|Spanish | X + UD| UD | - | - | - | - |
-|Swedish | X + UD | UD | only vague time expressions | - | - | - |
-|Ukrainian | X + UD | UD | X + UD | - | - | - |
+|Portuguese | built-in + UD | UD | built-in + UD | - | - | - |
+|Russian | built-in + UD | UD | built-in + UD | - | - | - |
+|Spanish | built-in + UD| UD | - | - | - | - |
+|Swedish | built-in + UD | UD | only vague time expressions | - | - | - |
+|Ukrainian | built-in + UD | UD | built-in + UD | - | - | - |
 
 
 ### Markers
