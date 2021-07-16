@@ -21,4 +21,4 @@ These new labels are auto-generated, no need to define them. The corresponding P
 	";1,$;UDGeneric2;typeAttribute;;0;"
 	";1,$;UDGeneric3;typeAttribute;;0;"
 
-The engine interface, both C++ and Python, has been adapted, in Python, their corresponding names are "Generic1", "Generic2", and "Generic3".
+The engine interface, both C++ and Python, has been adapted, in Python, their corresponding names are ["Generic1"](https://github.com/intersystems/iknow/blob/master/modules/iknowpy/iknowpy/engine.pxd#L22), ["Generic2"](https://github.com/intersystems/iknow/blob/master/modules/iknowpy/iknowpy/engine.pxd#L23), and ["Generic3"](https://github.com/intersystems/iknow/blob/master/modules/iknowpy/iknowpy/engine.pxd#L24).
