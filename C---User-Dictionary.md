@@ -1,4 +1,4 @@
-### The User Dictionary has it's own [class definition](https://github.com/intersystems/iknow/blob/master/modules/engine/src/engine.h#L170), see [udct example](https://github.com/intersystems/iknow/blob/master/modules/enginetest/iKnowUnitTests.cpp#L55) for a working demonstration.
+### The User Dictionary has it's own [class definition](https://github.com/intersystems/iknow/blob/master/modules/engine/src/engine.h#L194), see [udct example](https://github.com/intersystems/iknow/blob/master/modules/enginetest/iKnowUnitTests.cpp#L643) for a working demonstration.
 The current implementation allows for forcing or suppressing a sentence end condition, and semantic tagging of lexical representations that are not part of the language model.
 
 ```C++
@@ -32,6 +32,12 @@ public:
 	void addNegationTerm(const std::string& literal); // tag literal as a negation
 	void addPositiveSentimentTerm(const std::string& literal); // tag literal as a positive sentiment
 	void addNegativeSentimentTerm(const std::string& literal); // tag literal as a negative sentiment
+
+	void addGeneric1(const std::string& literal); // tag literal as generic1
+	void addGeneric2(const std::string& literal); // tag literal as generic2
+	void addGeneric3(const std::string& literal); // tag literal as generic3
+
+	int addCertaintyLevel(const std::string& literal, int level = 0); // add a certainty level
 ```
 
 The iKnow engine has 2 methods to handle a user dictionary : 
