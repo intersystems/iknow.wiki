@@ -184,3 +184,32 @@ UDCertainty Entry in dct-file
 
 Python code to convert it to user dictionary method
 [convert to method](https://github.com/intersystems/iknow/blob/master/modules/iknowpy/tests/udct.py#L94)
+
+## UDGeneric1, UDGeneric2, UDGeneric3
+As of v1.1.1 a new udct-label type: "UDGeneric" has been added. It has 3 instances : UDGeneric1, UDGeneric2, UDGeneric3. As it's name implies, these can be used for generic purposes, it can be added using the common .add_label() method:
+
+```Python
+    user_dictionary = iknowpy.UserDictionary()
+    user_dictionary.add_label("gen1", "UDGeneric1")  # "gen1" will be labeled "UDGeneric1", before lexrep lookup
+    user_dictionary.add_label("gen2", "UDGeneric2")  # "gen2" will be labeled "UDGeneric2", before lexrep lookup
+    user_dictionary.add_label("gen3", "UDGeneric3")  # "gen3" will be labeled "UDGeneric3", before lexrep lookup
+```
+but there's also shortcut methods available: see example for udct.py : 
+
+ ```Python
+user_dictionary.clear()
+user_dictionary.add_generic1("gen1")
+user_dictionary.add_generic2("gen2")
+user_dictionary.add_generic3("gen3")
+engine.load_user_dictionary(user_dictionary)
+engine.index("This gen1 followed by gen2 could be gen3.", "en", True)
+for trace in engine.m_traces:
+    key, value = trace.split(':', 1)[0],trace.split(':', 1)[1]
+    if (key == 'UserDictionaryMatch'):
+        print(value)
+
+print("\nDone")
+```
+UDGeneric Entry in dct-file
+[udct file entry](https://github.com/intersystems/iknow/blob/master/modules/iknowpy/tests/definition_terms_v2c.dct#L86)  
+
