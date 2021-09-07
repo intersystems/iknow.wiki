@@ -2,9 +2,10 @@ From v1.2 the iKnow engine supports Automatic Language Identification. Detection
 
 # ALI in indexing documents
 ## specifying languages with the "|" separator.
+Multiple languages can be specified using the pipe symbol, as is demonstrated in following source snippet : 
  ```Python
 text_source = "Ceci n'est pas une pipe. This is not a paper plane."
-engine.index(text_source, "en|fr", traces=True)
+engine.index(text_source, "**en|fr**", traces=True)
 switch_count = 0
 for trace in engine.m_traces:
 	key, value = trace.split(':', 1)[0],trace.split(':', 1)[1]
@@ -17,11 +18,14 @@ if switch_count != 2:
    ```
 
 ## specifying all languages.
+All languages can be selected using the asterisk symbol. Beware: language inspection is not cheap, especially if "sentence level" detection is activated, for every sentence all loaded languages are matched to find the best fit.
  ```Python
 engine.index(text_source, "*", traces=True)
    ```
 
 ## document versus sentence level.
+As in IRIS, default language detection is on sentence level. iKnow standalone also supports detection on document level, only the first sentence is examined to find the best matching language, this is a big performance booster !
+Switching to "document level" is done by specifying the fourth parameter : detect_language_at="document", the default (detect_language_at="sentence") is activated if no fourth parameter is used : 
  ```Python
 text_source = "Ceci n'est pas une pipe. This is not a paper plane."
 engine.index(text_source, "en|fr", traces=True, detect_language_at="document")
@@ -35,7 +39,12 @@ if switch_count != 1:
 	raise ValueError(f'Only ONE language switch expected !')
    ```
 
-# ALI for document inspection
+# ALI for document inspection 
+ALI can be used without indexing, as a way to detect the language of some text content, the method returns a tuple : 
+language_identified = engine.IdentifyLanguage(text_source)
+language_identified[0] : the language code.
+language_identified[1] : the certainty paramters (on a scale of 0 to 1).
+
  ```Python
 text_source = "Be the change you want to see in life."
 language_identified = engine.IdentifyLanguage(text_source)
