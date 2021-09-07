@@ -5,7 +5,7 @@ From v1.2 the iKnow engine supports Automatic Language Identification. Detection
 Multiple languages can be specified using the pipe symbol, as is demonstrated in following source snippet : 
  ```Python
 text_source = "Ceci n'est pas une pipe. This is not a paper plane."
-engine.index(text_source, "**en|fr**", traces=True)
+engine.index(text_source, "en|fr", traces=True)
 switch_count = 0
 for trace in engine.m_traces:
 	key, value = trace.split(':', 1)[0],trace.split(':', 1)[1]
@@ -41,9 +41,9 @@ if switch_count != 1:
 
 # ALI for document inspection 
 ALI can be used without indexing, as a way to detect the language of some text content, the method returns a tuple : 
-language_identified = engine.IdentifyLanguage(text_source)
-language_identified[0] : the language code.
-language_identified[1] : the certainty paramters (on a scale of 0 to 1).
+* language_identified = engine.IdentifyLanguage(text_source)
+** language_identified[0] : the language code.
+** language_identified[1] : the certainty paramters (on a scale of 0 to 1).
 
  ```Python
 text_source = "Be the change you want to see in life."
