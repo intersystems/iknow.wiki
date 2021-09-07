@@ -41,9 +41,9 @@ if switch_count != 1:
 
 # ALI for document inspection 
 ALI can be used without indexing, as a way to detect the language of some text content, the method returns a tuple : 
-* language_identified = engine.IdentifyLanguage(text_source)
-** language_identified[0] : the language code.
-** language_identified[1] : the certainty paramters (on a scale of 0 to 1).
+* **language_identified **= engine.IdentifyLanguage(text_source)
+* language_identified[0] : the language code.
+* language_identified[1] : the certainty paramters (on a scale of 0 to 1).
 
  ```Python
 text_source = "Be the change you want to see in life."
