@@ -6,6 +6,7 @@
     - [[Modeling Certainty Attribute]]
     - [[Modeling Generic Attributes]]
   - [[User Dictionary|User-Dictionary]]
+  - [[Automatic Language Identification]]
 - [[Language Models|Language-Models]]
   - [[Files|Language model files]]
   - [[Guidelines|Language model guidelines]]
