@@ -16,13 +16,14 @@ if switch_count != 2:
 	raise ValueError(f'2 language switches expected: en:fr and fr:en !')
 
    ```
-
+[Python](https://github.com/intersystems/iknow/blob/master/modules/iknowpy/tests/test.py#L97)
+[C++](https://github.com/intersystems/iknow/blob/master/modules/enginetest/iKnowUnitTests.cpp#L171)
 ## specifying all languages.
 All languages can be selected using the asterisk symbol. Beware: language inspection is not cheap, especially if "sentence level" detection is activated, for every sentence all loaded languages are matched to find the best fit.
  ```Python
 engine.index(text_source, "*", traces=True)
    ```
-
+[Python](https://github.com/intersystems/iknow/blob/master/modules/iknowpy/tests/test.py#L128)
 ## document versus sentence level.
 As in IRIS, default language detection is on sentence level. iKnow standalone also supports detection on document level, only the first sentence is examined to find the best matching language, this is a big performance booster !
 Switching to "document level" is done by specifying the fourth parameter : detect_language_at="document", the default (detect_language_at="sentence") is activated if no fourth parameter is used : 
@@ -38,7 +39,8 @@ for trace in engine.m_traces:
 if switch_count != 1:
 	raise ValueError(f'Only ONE language switch expected !')
    ```
-
+[Pyhon](https://github.com/intersystems/iknow/blob/master/modules/iknowpy/tests/test.py#L115)
+[C++](https://github.com/intersystems/iknow/blob/master/modules/enginetest/iKnowUnitTests.cpp#L87)
 # ALI for document inspection 
 ALI can be used without indexing, as a way to detect the language of some text content, the method returns a tuple : 
 * language_identified = engine.IdentifyLanguage(text_source)
@@ -124,3 +126,5 @@ else:
 	print(f'Language {language_identified[0]!r} detected with certainty {language_identified[1]!r}.')
 
    ```
+[Python](https://github.com/intersystems/iknow/blob/master/modules/iknowpy/tests/test.py#L20)
+[C++](https://github.com/intersystems/iknow/blob/master/modules/enginetest/iKnowUnitTests.cpp#L120)
