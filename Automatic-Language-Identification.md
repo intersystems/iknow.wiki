@@ -1,0 +1,1 @@
+From v1.2 the iKnow engine supports Automatic Language Identification. Detection for all iKnow languages, except Japanese, can be automated. This can be done on document (source in IRIS speak) level, and even on sentence level, allowing for correct processing of multilingual documents.
