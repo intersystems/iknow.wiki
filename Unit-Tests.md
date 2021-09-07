@@ -8,4 +8,4 @@ Recently added are a test on the Normalizer method ([test6](https://github.com/i
 For the new (v1.2) added ALI functionality : 
 - ALI test ([ALI](https://github.com/intersystems/iknow/blob/master/modules/enginetest/iKnowUnitTests.cpp#L171))
 - Language Identification ([Language](https://github.com/intersystems/iknow/blob/master/modules/enginetest/iKnowUnitTests.cpp#L120))
-- Document versus Sentence ALI ([ALI](https://github.com/intersystems/iknow/blob/master/modules/enginetest/iKnowUnitTests.cpp#87))
+- Document versus Sentence ALI ([ALI](https://github.com/intersystems/iknow/blob/master/modules/enginetest/iKnowUnitTests.cpp#L87))
