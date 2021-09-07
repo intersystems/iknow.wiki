@@ -1,1 +1,0 @@
-Version 1.2 supports automatic language identification, supporting all iKnow languages except for Japanese. Detection can be done on document (source in IRIS speak) or even sentence level, allowing for multilingual documents to be indexed correctly. 
