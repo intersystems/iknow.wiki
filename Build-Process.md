@@ -8,7 +8,10 @@ This page provides additional detail on the tasks and artefacts involved with bu
 
 # The C++ Source Code
 
-See [[here|Source Code]] for an introduction on the important sections of the iKnow source code. [ICU](http://site.icu-project.org/) (header files and libraries) is the only dependency for this project.
+See [[here|Source Code]] for an introduction on the important sections of the iKnow source code. 
+2 third-party modules are used to support the engine : 
+- [ICU](http://site.icu-project.org/) (header files and libraries) for utf8-encoding and regular expressions.
+- [JSON](https://github.com/nlohmann/json/tree/release/3.10.2) (one header file) for JSON parsing and serialization.
 
 ## Building on Windows
 
@@ -16,13 +19,22 @@ See [[here|Source Code]] for an introduction on the important sections of the iK
 
 1. Download the Win64 binaries for a recent release of the [ICU library](https://github.com/unicode-org/icu/releases/) (e.g. [version 65.1](https://github.com/unicode-org/icu/releases/tag/release-65-1)) and unzip to ```<repo_root>/thirdparty/icu``` (or a local folder of your choice).
 
-2. If you chose a different folder for your ICU libraries, update ```<repo_root>\modules\Dependencies.props``` to represent your local configuration. This is how it looks after download, which should be OK if you used the suggested directory paths:
+2. Clone the JSON module into the ```<repo_root>/thirdparty``` directory, and checkout version  : 
+```Shell
+cd <repo_root>/thirdparty
+git clone https://github.com/nlohmann/json.git
+cd json
+git checkout v3.10.2
+```
+
+3. If you chose a different folder for your ICU libraries, update ```<repo_root>\modules\Dependencies.props``` to represent your local configuration. This is how it looks after download, which should be OK if you used the suggested directory paths:
 
 ```
   <PropertyGroup Label="UserMacros">
     <ICUDIR>$(SolutionDir)..\thirdparty\icu\</ICUDIR>
     <ICU_INCLUDE>$(ICUDIR)\include</ICU_INCLUDE>
     <ICU_LIB>$(ICUDIR)\lib64</ICU_LIB>
+    <JSON_INCLUDE>$(SolutionDir)..\thirdparty\json\single_include\</JSON_INCLUDE>
   </PropertyGroup>
 ```
 
@@ -32,9 +44,9 @@ See [[here|Source Code]] for an introduction on the important sections of the iK
 
 2. In the Solution Explorer, choose "iKnowEngineTest" as "Set up as startup project"
 
-3. In Solution Configurations, choose either "Debug|x86", or "Release|x64", depending on the kind of executable you prefer.
+3. In Solution Configurations, choose either "Debug|x64", or "Release|x64", depending on the kind of executable you prefer.
 
-4. Build the solution, it will build all 29 projects.
+4. Build the solution, it will build all 31 projects.
 
 ### Step 3: Testing the indexer
 
@@ -59,6 +71,13 @@ The iKnow indexing demo program will index one sentence for each of the 11 langu
 2. Save the path you untarred the archive to a ```ICUDIR``` environment variable.
    Note that your ICU download may have a relative path inside the tar archive, so you may need to use ```--strip-components=4``` or manually reorganise to make sure the ```${ICUDIR}/include``` leads where you'd expect it to lead.
 
+3. Clone the JSON module : 
+```Shell
+cd <repo_root>/thirdparty
+git clone https://github.com/nlohmann/json.git
+cd json
+git checkout v3.10.2
+```
 ### Step 2: Building the modules
 
 1. Set the ```IKNOWPLAT``` environment variable to the target platform of your choice: e.g. "lnxubuntux64", "lnxrhx64" or "macx64"
