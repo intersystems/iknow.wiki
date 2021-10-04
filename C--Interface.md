@@ -1,4 +1,4 @@
-As of v1.3, the iKnow engine also supports a C-interface, covering all engine functionality in a JSON encoded request/response style.
+As of v1.3, the iKnow engine supports a C-interface, covering all engine functionality in a JSON encoded request/response style.
 
 It's C definition is as follows : 
 
