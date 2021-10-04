@@ -17,7 +17,7 @@
   - [[Unit Tests]]
   - [[APIs]]
     - [[C++ User Dictionary|C---User-Dictionary]]
-    - [[C Interface|C---Interface]]
+    - [[C Interface|C--Interface]]
 - [[Dev Tools]]
 - [[Projects]]
 - [[Related Work|Related-Work]]
