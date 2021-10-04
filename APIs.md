@@ -26,7 +26,14 @@ After indexing all data is stored in `iknowdata::Text_Source m_index`. "iknowdat
 
 ⚠️ The main `iKnowEngine::index()` method currently has 2 limitations : it only works synchronously and single threaded. A mutex is used to synchronize threads internally, no protection is needed from the side of the client.
 
+### C
+As of version 1.3, a "C" interface is available for direct communication with the iKnow engine from a variety of platforms.
+```C
+const char* j_response;
+iknow_json(R"({"method" : "index", "language" : "en", "text_source" : "Hello World"})", &j_response);
+```
 
+See 'iknowExplicitTest.cpp' for an example of how it works, or the more detailled documentation :  [C Interface](https://github.com/intersystems/iknow/wiki/C--Interface)
 ### Python
 
 The C++ library is also exposed through CPython for easy access from Python. See [[here|Getting-Started]] for more on getting started.
