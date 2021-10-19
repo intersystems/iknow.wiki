@@ -17,15 +17,9 @@ See [[here|Source Code]] for an introduction on the important sections of the iK
 
 ### Step 1: Setting up project dependencies
 
-1. Download the Win64 binaries for a recent release of the [ICU library](https://github.com/unicode-org/icu/releases/) (e.g. [version 65.1](https://github.com/unicode-org/icu/releases/tag/release-65-1)) and unzip to ```<repo_root>/thirdparty/icu``` (or a local folder of your choice).
+1. Download the Win64 binaries for a recent release of the [ICU library](https://github.com/unicode-org/icu/releases/) (e.g. [version 69.1](https://github.com/unicode-org/icu/releases/tag/release-69-1)) and unzip to ```<repo_root>/thirdparty/icu``` (or a local folder of your choice).
 
-2. Clone the JSON module into the ```<repo_root>/thirdparty``` directory, and checkout version  : 
-```Shell
-cd <repo_root>/thirdparty
-git clone https://github.com/nlohmann/json.git
-cd json
-git checkout v3.10.2
-```
+2. Download a recent release of the JSON for Modern C++ module (e.g. https://github.com/nlohmann/json/releases/download/v3.10.4/include.zip) and extract it into the ```<repo_root>/thirdparty/json``` directory.
 
 3. If you chose a different folder for your ICU libraries, update ```<repo_root>\modules\Dependencies.props``` to represent your local configuration. This is how it looks after download, which should be OK if you used the suggested directory paths:
 
@@ -40,7 +34,7 @@ git checkout v3.10.2
 
 ### Step 2: Building the modules
 
-1. Open the Solution file ```<repo_root>\modules\iKnowEngine.sln``` in Visual Studio. We used Visual Studio Community 2019
+1. Open the Solution file ```<repo_root>\modules\iKnowEngine.sln``` in Visual Studio. We used Visual Studio Community 2019.
 
 2. In the Solution Explorer, choose "iKnowEngineTest" as "Set up as startup project"
 
@@ -66,19 +60,12 @@ The iKnow indexing demo program will index one sentence for each of the 11 langu
 
 ### Step 1: Setting up project dependencies
 
-1. Download the proper binaries for a recent release of the [ICU library](https://github.com/unicode-org/icu/releases/) (e.g. [version 65.1](https://github.com/unicode-org/icu/releases/tag/release-65-1)) and untar to ```<repo_root>/thirdparty/icu``` (or a local folder of your choice). 
+1. Download the proper binaries for a recent release of the [ICU library](https://github.com/unicode-org/icu/releases/) (e.g. [version 69.1](https://github.com/unicode-org/icu/releases/tag/release-69-1)) and untar to ```<repo_root>/thirdparty/icu``` (or a local folder of your choice). 
 
 2. Save the path you untarred the archive to a ```ICUDIR``` environment variable.
    Note that your ICU download may have a relative path inside the tar archive, so you may need to use ```--strip-components=4``` or manually reorganise to make sure the ```${ICUDIR}/include``` leads where you'd expect it to lead.
 
-3. Clone the JSON module : 
-```Shell
-cd <repo_root>/thirdparty
-git clone https://github.com/nlohmann/json.git
-cd json
-git checkout v3.10.2
-```
-### Step 2: Building the modules
+3. Download a recent release of the JSON for Modern C++ module (e.g. https://github.com/nlohmann/json/releases/download/v3.10.4/include.zip) and extract it into the ```<repo_root>/thirdparty/json``` directory.
 
 1. Set the ```IKNOWPLAT``` environment variable to the target platform of your choice: e.g. "lnxubuntux64", "lnxrhx64" or "macx64"
    
@@ -110,7 +97,7 @@ Build the iKnow engine following the above directions. If you are on Windows, ch
 
 ## Step 2: Setting up Python dependencies
 
-1. Install Python ≥3.5. Ensure that the installation includes Python header files.
+1. Install Python ≥3.6. Ensure that the installation includes Python header files.
 
 2. Install `Cython`, `setuptools`, and `wheel`. You can do this by having a Python distribution that already includes these modules or by running 
 
@@ -143,7 +130,7 @@ The scripts at https://github.com/intersystems/iknow/tree/master/modules/iknowpy
 
 ## Step 5: (Optional) Building a Wheel
 
-A wheel is a pre-built package that can can be distributed to others and can be installed using `pip`. A single wheel is specific to the build platform and the minor version of Python (e.g. 3.7 or 3.8) used to build the wheel. Thus, a wheel must be built for every platform and minor Python version for which a simple installation using `pip` is desired.
+A wheel is a pre-built package that can can be distributed to others and can be installed using `pip`. Typically, a single wheel is specific to the build platform and the minor version of Python (e.g. 3.7 or 3.8) used to build the wheel. Thus, a wheel must be built for every platform and minor Python version for which a simple installation using `pip` is desired.
 
 ### On Windows
 
