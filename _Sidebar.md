@@ -18,6 +18,7 @@
   - [[APIs]]
     - [[C++ User Dictionary|C---User-Dictionary]]
     - [[C Interface|C--Interface]]
+      - [[Calling from RUST|RUST--Interface]]
 - [[Dev Tools]]
 - [[Projects]]
 - [[Related Work|Related-Work]]
