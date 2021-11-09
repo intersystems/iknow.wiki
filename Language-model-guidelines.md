@@ -29,7 +29,7 @@ UD: user dictionary support
 |Dutch | X + UD | UD | X (only vague time) + UD | - | - | - |
 |French | X + UD | UD | X (only vague time) + UD | - | - | - |
 |German | X + UD | UD | X (only vague time) + UD | - | - | - |
-|Japanese | X (only markers) | - | X (Time (includes Duration) and Frequency) | X | - | - |
+|Japanese | X | - | X (Time (includes Duration) and Frequency) | X | - | - |
 |Portuguese | X + UD | UD | X (only vague time) + UD | - | - | - |
 |Russian | X + UD | UD | X + UD | - | - | - |
 |Spanish | X + UD| UD | X (only vague time) + UD | - | - | - |
