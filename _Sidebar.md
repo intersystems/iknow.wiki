@@ -7,6 +7,7 @@
     - [[Modeling Generic Attributes]]
   - [[User Dictionary|User-Dictionary]]
   - [[Automatic Language Identification]]
+  - [[Concept-Relation-Concept]]
 - [[Language Models|Language-Models]]
   - [[Files|Language model files]]
   - [[Guidelines|Language model guidelines]]
