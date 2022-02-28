@@ -22,7 +22,7 @@ Linguistic negation is the most straightforward attribute supported by iKnow. Ne
 > **Examination** <u>of</u> the **engines** <u>indicated</u> **\[NEGATION: no evidence** <u>of</u> a **mechanical defect** <u>or</u> **ingestion** <u>of</u> **birds** <u>or</u> **ice.\]**  
 > _The_ **\[NEGATION: patient** <u>did not demonstrate</u> a **real cardiovascular response.\]**
 
-In rare cases where domain-specific or otherwise new negation markers would need to be recognised by iKnow, you can apply a [[User Dictionary]] to which additional marker terms have been added.
+In rare cases where domain-specific or otherwise new negation markers would need to be recognised by iKnow, you can apply a [[User Dictionary]] to which additional marker terms have been added. To remove the negation attribute from built-in negation markers, these can be added to the User Dictionary with label UDIgnoreNegation. 
 
 ### Positive & Negative Sentiment
 
@@ -34,7 +34,7 @@ Sentiment marker terms are highly dependent on the kind of texts being analysed.
 - The words "awesome", "beautiful", "good", "enjoyed" convey a positive sentiment.
 
 Because sentiment terms are typically highly specific to the subject area of the source texts, most iKnow language models currently do not include any sentiment marker terms by default. You can flag individual words as marker terms having a positive sentiment or a negative sentiment attribute through a [[User Dictionary]], in the same way as described in the section on Negation. 
-However, the English language model does contain a limited set of built-in markers of different grammatical categories to illustrate sentiment attribute spans. To find out which words are defined as markers, look in lexreps.csv for ENPosSentiment and ENNegSentiment. To switch off this default sentiment detection, activate rule 2546 and remove "+ENPosSentiment" from rules 2561, 2562 and 2563 in rules.csv. Then rebuild the English language model.
+However, the English language model does contain a limited set of built-in markers of different grammatical categories to illustrate sentiment attribute spans. To find out which words are defined as markers, look in lexreps.csv for ENPosSentiment and ENNegSentiment. To switch off this default sentiment detection, activate rule 2546 and remove "+ENPosSentiment" from rules 2561, 2562 and 2563 in rules.csv. Then rebuild the English language model. To remove the sentiment attribute from built-in sentiment markers, these can be added to the User Dictionary, either with the general label UDIgnoreSentiment, or with the specific labels UDIgnoreNegSentiment and UDIgnorePosSentiment. 
 
 For example, "liked" is specified as having a positive sentiment attribute, and "awful" is specified as having a negative sentiment attribute. This is the result when iKnow applies them to the sentence:
 
@@ -53,13 +53,13 @@ In addition to annotating the raw number and unit, iKnow will also use attribute
 
 Time, Duration and Frequency exist as three separate attributes. However, only the English language model distinguishes between the three attributes. Some models use Time for all time-related entities. The extension of the attributes to all language models is work in progress. For a state-of-affairs, see the table on [[Language model guidelines]]. Many time-related entities don't have a span.
 
-Extra markers for Time, Frequency and Duration, and extra units for Measurements can be added through a [[User Dictionary]].
+Extra markers for Time, Frequency and Duration, and extra units for Measurements can be added through a [[User Dictionary]]. To remove the time attribute from built-in time markers, these can be added to the User Dictionary with label UDIgnoreTime. And to remove the measurement attribute from built-in units, these can be added to the User Dictionary with label UDIgnoreUnit. 
 
 ### Certainty
 Detection of Certainty markers and their span is available in the English language model. The implementation resembles that of Negation detection.
 > The **\[CERTAINTY: patient** <u>will probably recover within</u> **5 days\]**, <u>but</u> _his_ **medication** <u>has to be continued until</u> the **end** <u>of</u> the **month**.
 
-Like for the other attributes, it's possible to define customer-specific markers in a [[User Dictionary]].
+Like for the other attributes, it's possible to define customer-specific markers in a [[User Dictionary]]. To remove the certainty attribute from built-in certainty markers, these can be added to the User Dictionary with label UDIgnoreCertainty. 
 
 More information about how to model this attribute can be found on [[Modeling Certainty Attribute]].
 
