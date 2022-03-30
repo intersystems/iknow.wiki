@@ -13,6 +13,7 @@
   - [[Guidelines|Language model guidelines]]
   - [[Language Development Tools|Language Development Tools]]
   - [[Language Compiler|Language Compiler]]
+  - [[Use a Language Model in InterSystems IRIS|IRIS Language Model]]
 - [[Source Code]]
   - [[Build Process|Build-Process]]
   - [[Unit Tests]]
