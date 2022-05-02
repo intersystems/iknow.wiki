@@ -12,13 +12,13 @@ The User Dictionary currently serves 2 purposes : suppress or force sentence end
 |UDPosSentiment|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:| |:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|
 |UDNegSentiment|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:| |:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|
 |UDNumber|:heavy_check_mark:| | | | | | | | | | |
-|UDTime|:heavy_check_mark:| | | | | |:heavy_check_mark:| | |:heavy_check_mark:| |
+|UDTime|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:| |:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|
 |UDUnit|:heavy_check_mark:| | | | | | | | | | |
 |UDCertainty|:heavy_check_mark:| | | | | | | | | | |
 |UDGeneric1|:heavy_check_mark:| | | | | | | | | | |
 |UDGeneric2|:heavy_check_mark:| | | | | | | | | | |
 |UDGeneric3|:heavy_check_mark:| | | | | | | | | | |
-|UDIgnore*|:heavy_check_mark:| | | | | |:heavy_check_mark:| | |:heavy_check_mark:| |
+|UDIgnore*|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:| |:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|
 
 The user dictionary is supported as of version 1.0.
 [UDCertainty](#UDCertainty) as of version 1.0.11. This new label is user defined semantics, but with an extra parameter : certainty level. [UDGeneric1/2/3](https://github.com/intersystems/iknow/wiki/Modeling-Generic-Attributes) are supported as of version 1.1.0. UDIgnore labels (UDIgnoreCertainty, UDIgnoreNegation, UDIgnoreSentiment, UDIgnoreNegSentiment, UDIgnorePosSentiment, UDIgnoreTime, UDIgnoreNumber, UDIgnoreUnit) are supported as of version 1.5.0 ([more information](https://github.com/intersystems/iknow/wiki/Attributes)).
