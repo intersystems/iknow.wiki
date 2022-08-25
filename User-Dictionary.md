@@ -11,9 +11,9 @@ The User Dictionary currently serves 2 purposes : suppress or force sentence end
 |UDNegation|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:| |:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|
 |UDPosSentiment|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:| |:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|
 |UDNegSentiment|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:| |:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|
-|UDNumber|:heavy_check_mark:| | | | | | | | |:heavy_check_mark:| |
+|UDNumber|:heavy_check_mark:| | | | | |:heavy_check_mark:| | |:heavy_check_mark:| |
 |UDTime|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:| |:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|
-|UDUnit|:heavy_check_mark:| | | | | | | | |:heavy_check_mark:| |
+|UDUnit|:heavy_check_mark:| | | | | |:heavy_check_mark:| | |:heavy_check_mark:| |
 |UDCertainty|:heavy_check_mark:| | | | | | | | | | |
 |UDGeneric1|:heavy_check_mark:| | | | | | | | | | |
 |UDGeneric2|:heavy_check_mark:| | | | | | | | | | |
