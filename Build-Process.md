@@ -67,12 +67,17 @@ The iKnow indexing demo program will index one sentence for each of the 11 langu
 
 3. Download a recent release of the JSON for Modern C++ module (e.g. https://github.com/nlohmann/json/releases/download/v3.10.4/include.zip) and extract it into the ```<repo_root>/thirdparty/json``` directory.
 
-1. Set the ```IKNOWPLAT``` environment variable to the target platform of your choice: e.g. "lnxubuntux64", "lnxrhx64" or "macx64"
+1. Set the ```IKNOWPLAT``` environment variable to the target platform of your choice: e.g. "lnxubuntux64", "lnxrhx64" or "macx64", if you want to build for the M1 platform (MacOS ARM64), choose "macosuniversal".
    
 2. In the ```<repo_root>``` folder, run 
 
    ```Shell
-   make all
+    export ICUDIR=$HOME/iknow/thirdparty/icu
+    export JSON_INCLUDE=$HOME/iknow/thirdparty/json/single_include
+    export IKNOWPLAT=macosuniversal
+    export DYLD_LIBRARY_PATH=$HOME/iknow/kit/macos/release/bin:$ICUDIR/lib:$DYLD_LIBRARY_PATH
+
+    make all
    ```
 
 
